@@ -17,9 +17,9 @@ function activate(context) {
             return;
         }
         const workspaceFolder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
-        const relativePath = workspaceFolder
+        const relativePath = (workspaceFolder
             ? path.relative(workspaceFolder, filePath)
-            : path.basename(filePath);
+            : path.basename(filePath)).replace(/\\/g, "/");
         editor.document.save().then(() => {
             const terminal = vscode.window.createTerminal({
                 name: `ENIDE: ${path.basename(filePath)}`,
