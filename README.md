@@ -1,6 +1,6 @@
 # ENIDE Language Support
 
-VS Code extension for the ENIDE programming language — a translatable language
+VS Code extension for the ENIDE programming language — a polyglot language
 that allows programming in any natural language.
 
 ## Features
