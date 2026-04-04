@@ -1,0 +1,126 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ENIDE",
+  "scopeName": "source.enide",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#includes" },
+    { "include": "#sentence" },
+    { "include": "#array_declare" },
+    { "include": "#array_insert" },
+    { "include": "#variable_declare" },
+    { "include": "#variable_insert" },
+    { "include": "#method" },
+    { "include": "#strings" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.enide",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+
+    "includes": {
+      "comment": "Include: #method<parameter.extension>;",
+      "match": "(#[^<]+)<([^.]+)\\.([^>]+)>;",
+      "captures": {
+        "1": { "name": "keyword.control.import.enide" },
+        "2": { "name": "entity.name.namespace.enide" },
+        "3": { "name": "string.other.extension.enide" }
+      }
+    },
+
+    "sentence": {
+      "comment": "Sentence: keyword identifier?(params)? { ... }",
+      "begin": "(\\b[\\p{L}_][\\p{L}\\p{N}_]*)(?:(\\s+[\\p{L}_][\\p{L}\\p{N}_]*))?(?:\\s*(\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)))?\\s*\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.enide" },
+        "2": { "name": "entity.name.type.enide" },
+        "3": { "name": "meta.parameters.enide" }
+      },
+      "patterns": [{ "include": "$self" }]
+    },
+
+    "array_declare": {
+      "comment": "Array declare: type identifier = [value?];",
+      "match": "([\\p{L}]+)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*=?\\s*(\\[([^\\]]*)\\])\\s*;",
+      "captures": {
+        "1": { "name": "keyword.declaration.array.enide" },
+        "2": { "name": "variable.name.enide" },
+        "3": { "name": "meta.brackets.enide" },
+        "4": { "name": "constant.other.enide" }
+      }
+    },
+
+    "array_insert": {
+      "comment": "Array insert: identifier[index] op value;",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*\\[\\s*([\\p{L}\\p{N}_]+)\\s*\\]\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=|&&=|\\|\\|=|\\?\\?=|=)\\s*(\"[^\"]*\"|[^;]+?)\\s*;",
+      "captures": {
+        "1": { "name": "variable.name.enide" },
+        "2": { "name": "variable.other.index.enide" },
+        "3": { "name": "keyword.operator.assignment.enide" },
+        "4": { "name": "constant.other.value.enide" }
+      }
+    },
+
+    "variable_declare": {
+      "comment": "Variable declare: type identifier = value?;",
+      "match": "([\\p{L}]+)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(?:=\\s*(?!\\[)(.+?))?\\s*;",
+      "captures": {
+        "1": { "name": "keyword.declaration.variable.enide" },
+        "2": { "name": "variable.name.enide" },
+        "3": { "name": "constant.other.value.enide" }
+      }
+    },
+
+    "variable_insert": {
+      "comment": "Variable insert: identifier op value;",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=|&&=|\\|\\|=|\\?\\?=|=)\\s*(.+?)\\s*;",
+      "captures": {
+        "1": { "name": "variable.name.enide" },
+        "2": { "name": "keyword.operator.assignment.enide" },
+        "3": { "name": "constant.other.value.enide" }
+      }
+    },
+
+    "method": {
+      "comment": "Method call: method(params);",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\([^()]*(?:\\([^()]*\\)[^()]*)*\\))\\s*;",
+      "captures": {
+        "1": { "name": "entity.name.function.enide" },
+        "2": { "name": "meta.parameters.enide" }
+      }
+    },
+
+    "strings": {
+      "name": "string.quoted.double.enide",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.enide",
+          "match": "\\\\."
+        }
+      ]
+    },
+
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.enide",
+          "match": "\\b[0-9]+\\.[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.enide",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    }
+  }
+}

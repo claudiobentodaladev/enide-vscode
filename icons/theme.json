@@ -1,0 +1,11 @@
+{
+  "iconDefinitions": {
+    "_nd_file": {
+      "iconPath": "./nd-icon.svg"
+    }
+  },
+  "fileExtensions": {
+    "nd": "_nd_file"
+  },
+  "file": "_nd_file"
+}

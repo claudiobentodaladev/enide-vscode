@@ -1,0 +1,79 @@
+{
+  "name": "enide",
+  "displayName": "ENIDE",
+  "publisher": "claudiobentodaladev",
+  "description": "A VS Code extension for the ENIDE programming language",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "enide",
+        "aliases": [
+          "ENIDE",
+          "nd"
+        ],
+        "extensions": [
+          ".nd"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/nd-icon.svg",
+          "dark": "./icons/nd-icon.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "enide",
+        "scopeName": "source.enide",
+        "path": "./syntaxes/enide.tmLanguage.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "enide-icons",
+        "label": "ENIDE Icons",
+        "path": "./icons/theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "enide.run",
+        "title": "▶ Executar ficheiro ENIDE",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "enide.run",
+          "when": "resourceExtname == .nd",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "enide.run",
+        "key": "F5",
+        "when": "resourceExtname == .nd"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "@types/vscode": "^1.107.0",
+    "typescript": "^5.9.3"
+  }
+}
