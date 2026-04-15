@@ -11,91 +11,137 @@
     { "include": "#variable_declare" },
     { "include": "#variable_insert" },
     { "include": "#method" },
+    { "include": "#operators" },
     { "include": "#strings" },
-    { "include": "#numbers" }
+    { "include": "#numbers" },
+    { "include": "#punctuation" }
   ],
   "repository": {
     "comments": {
       "patterns": [
         {
+          "comment": "Block comment: /* ... */",
           "name": "comment.block.enide",
           "begin": "/\\*",
-          "end": "\\*/"
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.begin.enide" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.comment.end.enide" }
+          }
         }
       ]
     },
 
     "includes": {
       "comment": "Include: #method<parameter.extension>;",
-      "match": "(#[^<]+)<([^.]+)\\.([^>]+)>;",
+      "match": "(#[^<]+)<([^.]+)\\.([^>]+)>(;)",
       "captures": {
         "1": { "name": "keyword.control.import.enide" },
         "2": { "name": "entity.name.namespace.enide" },
-        "3": { "name": "string.other.extension.enide" }
+        "3": { "name": "string.other.extension.enide" },
+        "4": { "name": "punctuation.terminator.statement.enide" }
       }
     },
 
     "sentence": {
       "comment": "Sentence: keyword identifier?(params)? { ... }",
-      "begin": "(\\b[\\p{L}_][\\p{L}\\p{N}_]*)(?:(\\s+[\\p{L}_][\\p{L}\\p{N}_]*))?(?:\\s*(\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)))?\\s*\\{",
-      "end": "\\}",
+      "begin": "(\\b[\\p{L}_][\\p{L}\\p{N}_]*)(?:(\\s+[\\p{L}_][\\p{L}\\p{N}_]*))?(?:\\s*(\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)))?\\s*(\\{)",
+      "end": "(\\})",
       "beginCaptures": {
         "1": { "name": "keyword.control.enide" },
         "2": { "name": "entity.name.type.enide" },
-        "3": { "name": "meta.parameters.enide" }
+        "3": { "name": "meta.parameters.enide" },
+        "4": { "name": "punctuation.definition.block.begin.enide" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.block.end.enide" }
       },
       "patterns": [{ "include": "$self" }]
     },
 
     "array_declare": {
       "comment": "Array declare: type identifier = [value?];",
-      "match": "([\\p{L}]+)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*=?\\s*(\\[([^\\]]*)\\])\\s*;",
+      "match": "([\\p{L}]+)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(=?)\\s*(\\[)([^\\]*]*)(\\])\\s*(;)",
       "captures": {
-        "1": { "name": "keyword.declaration.array.enide" },
+        "1": { "name": "storage.type.array.enide" },
         "2": { "name": "variable.name.enide" },
-        "3": { "name": "meta.brackets.enide" },
-        "4": { "name": "constant.other.enide" }
+        "3": { "name": "keyword.operator.assignment.enide" },
+        "4": { "name": "punctuation.definition.array.begin.enide" },
+        "5": { "name": "constant.other.enide" },
+        "6": { "name": "punctuation.definition.array.end.enide" },
+        "7": { "name": "punctuation.terminator.statement.enide" }
       }
     },
 
     "array_insert": {
       "comment": "Array insert: identifier[index] op value;",
-      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*\\[\\s*([\\p{L}\\p{N}_]+)\\s*\\]\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=|&&=|\\|\\|=|\\?\\?=|=)\\s*(\"[^\"]*\"|[^;]+?)\\s*;",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\[)\\s*([\\p{L}\\p{N}_]+)\\s*(\\])\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=|&&=|\\|\\|=|\\?\\?=|=)\\s*(\"[^\"]*\"|[^;]+?)\\s*(;)",
       "captures": {
         "1": { "name": "variable.name.enide" },
-        "2": { "name": "variable.other.index.enide" },
-        "3": { "name": "keyword.operator.assignment.enide" },
-        "4": { "name": "constant.other.value.enide" }
+        "2": { "name": "punctuation.definition.array.begin.enide" },
+        "3": { "name": "variable.other.index.enide" },
+        "4": { "name": "punctuation.definition.array.end.enide" },
+        "5": { "name": "keyword.operator.assignment.enide" },
+        "6": { "name": "constant.other.value.enide" },
+        "7": { "name": "punctuation.terminator.statement.enide" }
       }
     },
 
     "variable_declare": {
       "comment": "Variable declare: type identifier = value?;",
-      "match": "([\\p{L}]+)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(?:=\\s*(?!\\[)(.+?))?\\s*;",
+      "match": "([\\p{L}]+)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(?:(=)\\s*(?!\\[)(.+?))?\\s*(;)",
       "captures": {
-        "1": { "name": "keyword.declaration.variable.enide" },
+        "1": { "name": "storage.type.enide" },
         "2": { "name": "variable.name.enide" },
-        "3": { "name": "constant.other.value.enide" }
+        "3": { "name": "keyword.operator.assignment.enide" },
+        "4": { "name": "constant.other.value.enide" },
+        "5": { "name": "punctuation.terminator.statement.enide" }
       }
     },
 
     "variable_insert": {
       "comment": "Variable insert: identifier op value;",
-      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=|&&=|\\|\\|=|\\?\\?=|=)\\s*(.+?)\\s*;",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=|&&=|\\|\\|=|\\?\\?=|=)\\s*(.+?)\\s*(;)",
       "captures": {
         "1": { "name": "variable.name.enide" },
         "2": { "name": "keyword.operator.assignment.enide" },
-        "3": { "name": "constant.other.value.enide" }
+        "3": { "name": "constant.other.value.enide" },
+        "4": { "name": "punctuation.terminator.statement.enide" }
       }
     },
 
     "method": {
       "comment": "Method call: method(params);",
-      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\([^()]*(?:\\([^()]*\\)[^()]*)*\\))\\s*;",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\()([^()]*(?:\\([^()]*\\)[^()]*)*)(\\))\\s*(;)",
       "captures": {
         "1": { "name": "entity.name.function.enide" },
-        "2": { "name": "meta.parameters.enide" }
+        "2": { "name": "punctuation.definition.parameters.begin.enide" },
+        "3": { "name": "meta.parameters.enide" },
+        "4": { "name": "punctuation.definition.parameters.end.enide" },
+        "5": { "name": "punctuation.terminator.statement.enide" }
       }
+    },
+
+    "operators": {
+      "patterns": [
+        {
+          "comment": "Strict and loose equality/inequality",
+          "name": "keyword.operator.comparison.enide",
+          "match": "===|!==|==|!=|<=|>=|<|>"
+        },
+        {
+          "comment": "Logical operators",
+          "name": "keyword.operator.logical.enide",
+          "match": "&&|\\|\\||\\?\\?|!"
+        },
+        {
+          "comment": "Arithmetic operators",
+          "name": "keyword.operator.arithmetic.enide",
+          "match": "\\*\\*|[+\\-*/%]"
+        }
+      ]
     },
 
     "strings": {
@@ -113,12 +159,47 @@
     "numbers": {
       "patterns": [
         {
-          "name": "constant.numeric.float.enide",
-          "match": "\\b[0-9]+\\.[0-9]+\\b"
+          "comment": "Hexadecimal: 0xFF",
+          "name": "constant.numeric.hex.enide",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
         },
         {
+          "comment": "Binary: 0b101",
+          "name": "constant.numeric.binary.enide",
+          "match": "\\b0[bB][01]+\\b"
+        },
+        {
+          "comment": "Octal: 0o77",
+          "name": "constant.numeric.octal.enide",
+          "match": "\\b0[oO][0-7]+\\b"
+        },
+        {
+          "comment": "Float with optional exponent: 3.14e-2",
+          "name": "constant.numeric.float.enide",
+          "match": "\\b[0-9]+\\.[0-9]+(?:[eE][+-]?[0-9]+)?\\b"
+        },
+        {
+          "comment": "Integer with exponent: 1e10",
+          "name": "constant.numeric.scientific.enide",
+          "match": "\\b[0-9]+[eE][+-]?[0-9]+\\b"
+        },
+        {
+          "comment": "Plain integer",
           "name": "constant.numeric.integer.enide",
           "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.enide",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.enide",
+          "match": ","
         }
       ]
     }
