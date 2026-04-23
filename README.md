@@ -1,20 +1,20 @@
 # ENIDE Language Support
 
-VS Code extension for the ENIDE programming language — a polyglot language
-that allows programming in any natural language.
+
+VS Code extension for the ENIDE programming language — a multilang language
+that allows programming over 100 natural language.
 
 ## Features
 
 - Syntax highlighting for `.nd` files
 - File icons
 - Run button (▶) in the editor title bar
-- Keyboard shortcut **F5** to execute
 
 ## Usage
 
 1. Open or create a file with the `.nd` extension
 2. Write your ENIDE code
-3. Press **F5** or click the **▶** button to run
+3. Click the **▶** button to run
 
 ## Syntax Example
 ```nd
@@ -32,3 +32,7 @@ for(number i = 0, i < 5, i++){
 }
 
 ```
+
+## Download ENIDE
+
+Download enide, check the guide and see all supported language in our official website is avaliable on http://www.enide.com
