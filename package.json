@@ -1,7 +1,7 @@
 {
   "name": "enide",
   "displayName": "ENIDE",
-  "publisher": "claudiobentodaladev",
+  "publisher": "enide-kit",
   "description": "A VS Code extension for the ENIDE programming language",
   "version": "0.0.1",
   "engines": {
