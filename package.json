@@ -3,7 +3,7 @@
   "displayName": "ENIDE-DEV",
   "publisher": "enide-kit",
   "description": "A VS Code extension for the ENIDE programming language",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "icon": "icons/nd-icon.png",
   "engines": {
     "vscode": "^1.107.0"
@@ -72,7 +72,7 @@
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "build": "npm run compile && vsce package && code --install-extension enide-0.0.1.vsix"
+    "build": "npm run compile && vsce package --out enide.vsix && code --install-extension enide.vsix"
   },
   "devDependencies": {
     "@types/node": "^25.5.2",

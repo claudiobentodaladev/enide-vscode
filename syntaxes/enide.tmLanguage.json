@@ -11,14 +11,16 @@
     { "include": "#naked_block" },
     { "include": "#array_declare" },
     { "include": "#variable_declare" },
+    { "include": "#variable_assign" },
     { "include": "#array_insert" },
     { "include": "#variable_insert" },
     { "include": "#method_call" },
-    { "include": "#boolean_literal" },
+    { "include": "#object_property_read" },
     { "include": "#operators" },
     { "include": "#strings" },
     { "include": "#numbers" },
-    { "include": "#punctuation" }
+    { "include": "#punctuation" },
+    { "include": "#fallback_keyword" }
   ],
   "repository": {
     "comments": {
@@ -39,8 +41,8 @@
     },
 
     "includes": {
-      "comment": "Pattern: #word<name.ext>;",
-      "match": "(#[\\p{L}_][\\p{L}\\p{N}_]*)\\s*<([\\p{L}_][\\p{L}\\p{N}_]*)\\.([\\p{L}\\p{N}]+)>\\s*(;)",
+      "comment": "Pattern: #word<path.ext>; — supports ./relative paths (e.g. #include<./greet.nd>;)",
+      "match": "(#[\\p{L}_][\\p{L}\\p{N}_]*)\\s*<([^>]*)\\.([\\p{L}\\p{N}]+)>\\s*(;)",
       "captures": {
         "1": { "name": "keyword.control.import.enide" },
         "2": { "name": "entity.name.namespace.enide" },
@@ -67,11 +69,11 @@
         { "include": "#comments" },
         { "include": "#array_declare" },
         { "include": "#variable_declare" },
-        { "include": "#boolean_literal" },
         { "include": "#strings" },
         { "include": "#numbers" },
         { "include": "#operators" },
-        { "include": "#punctuation" }
+        { "include": "#punctuation" },
+        { "include": "#fallback_keyword" }
       ]
     },
 
@@ -94,7 +96,7 @@
     },
 
     "control_block": {
-      "comment": "Pattern: word(params) { ... } — control flow with condition",
+      "comment": "Pattern: word(params) { ... } — control flow with condition (if, while, for, switch, case, catch, etc.)",
       "begin": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\()([^()]*(?:\\([^()]*\\)[^()]*)*)(\\))\\s*(\\{)",
       "end": "(\\})",
       "beginCaptures": {
@@ -111,7 +113,7 @@
     },
 
     "naked_block": {
-      "comment": "Pattern: word { ... } — block with no params (else/finally/default equivalents)",
+      "comment": "Pattern: word { ... } — block with no params (else, finally, default, try, catch equivalents)",
       "begin": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\{)",
       "end": "(\\})",
       "beginCaptures": {
@@ -125,7 +127,7 @@
     },
 
     "array_declare": {
-      "comment": "Pattern: word identifier = [...];",
+      "comment": "Pattern: word identifier = [...]; — typed array declaration",
       "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(=)\\s*(\\[)([^\\]]*)(\\])\\s*(;)",
       "captures": {
         "1": { "name": "storage.type.enide" },
@@ -139,8 +141,8 @@
     },
 
     "variable_declare": {
-      "comment": "Pattern: word identifier;  OR  word identifier = value;  (not arrays)",
-      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(?:(=)\\s*(?!\\[)(.+?))?\\s*(;)",
+      "comment": "Pattern: word identifier = value;  OR  word identifier; — typed variable declaration (not arrays or objects)",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(?:(=)\\s*(?![\\[{])(.+?))?\\s*(;)",
       "captures": {
         "1": { "name": "storage.type.enide" },
         "2": { "name": "variable.name.enide" },
@@ -150,8 +152,19 @@
       }
     },
 
+    "variable_assign": {
+      "comment": "Pattern: identifier = value; — simple reassignment without type keyword (e.g. score = 10;)",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(=)(?![=>])\\s*(.+?)\\s*(;)",
+      "captures": {
+        "1": { "name": "variable.other.enide" },
+        "2": { "name": "keyword.operator.assignment.enide" },
+        "3": { "name": "meta.variable.value.enide" },
+        "4": { "name": "punctuation.terminator.statement.enide" }
+      }
+    },
+
     "array_insert": {
-      "comment": "Pattern: identifier[index] op value;",
+      "comment": "Pattern: identifier[index] op value; — array element assignment",
       "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\[)\\s*([\\p{L}\\p{N}_]+)\\s*(\\])\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=|=)\\s*((?:\"[^\"]*\"|[^;]+?))\\s*(;)",
       "captures": {
         "1": { "name": "variable.name.enide" },
@@ -165,10 +178,10 @@
     },
 
     "variable_insert": {
-      "comment": "Pattern: identifier op= value;  (compound assignment only — avoids clashing with variable_declare)",
-      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=|\\/=)\\s*(.+?)\\s*(;)",
+      "comment": "Pattern: identifier op= value; — compound assignment (+=, -=, etc.) without type keyword",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\+=|-=|\\*=|\\/=|%=|\\*\\*=)\\s*(.+?)\\s*(;)",
       "captures": {
-        "1": { "name": "variable.name.enide" },
+        "1": { "name": "variable.other.enide" },
         "2": { "name": "keyword.operator.assignment.enide" },
         "3": { "name": "meta.variable.value.enide" },
         "4": { "name": "punctuation.terminator.statement.enide" }
@@ -176,7 +189,7 @@
     },
 
     "method_call": {
-      "comment": "Pattern: identifier(params);  OR  identifier.prop(params);",
+      "comment": "Pattern: identifier(params); OR identifier.chain(params); — function/method invocation",
       "match": "([\\p{L}_][\\p{L}\\p{N}_]*(?:\\.[\\p{L}_][\\p{L}\\p{N}_]*)*)\\s*(\\()([^()]*(?:\\([^()]*\\)[^()]*)*)(\\))\\s*(;)",
       "captures": {
         "1": { "name": "entity.name.function.enide" },
@@ -187,11 +200,12 @@
       }
     },
 
-    "boolean_literal": {
-      "comment": "Any two-word pattern that acts as a boolean literal is matched structurally — add your language's words here",
-      "match": "\\b([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
+    "object_property_read": {
+      "comment": "Pattern: identifier.property; — object property access without a function call",
+      "match": "([\\p{L}_][\\p{L}\\p{N}_]*(?:\\.[\\p{L}_][\\p{L}\\p{N}_]*)+)\\s*(;)",
       "captures": {
-        "1": { "name": "constant.language.enide" }
+        "1": { "name": "variable.other.property.enide" },
+        "2": { "name": "punctuation.terminator.statement.enide" }
       }
     },
 
@@ -215,7 +229,7 @@
         },
         {
           "name": "keyword.operator.assignment.enide",
-          "match": "="
+          "match": "(?<![=!<>])=(?!=)"
         }
       ]
     },
@@ -276,6 +290,14 @@
           "match": "\\."
         }
       ]
+    },
+
+    "fallback_keyword": {
+      "comment": "Catch-all for standalone words not consumed by structural patterns — covers connective keywords like else/catch/finally in any language",
+      "match": "\\b([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
+      "captures": {
+        "1": { "name": "keyword.other.enide" }
+      }
     }
   }
 }
