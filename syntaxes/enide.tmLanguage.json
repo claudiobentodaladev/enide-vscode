@@ -7,6 +7,7 @@
     { "include": "#includes" },
     { "include": "#object_block" },
     { "include": "#function_block" },
+    { "include": "#named_type_block" },
     { "include": "#control_block" },
     { "include": "#naked_block" },
     { "include": "#array_declare" },
@@ -14,6 +15,7 @@
     { "include": "#variable_assign" },
     { "include": "#array_insert" },
     { "include": "#variable_insert" },
+    { "include": "#return_statement" },
     { "include": "#method_call" },
     { "include": "#object_property_read" },
     { "include": "#operators" },
@@ -41,13 +43,15 @@
     },
 
     "includes": {
-      "comment": "Pattern: #word<path.ext>; — supports ./relative paths (e.g. #include<./greet.nd>;)",
-      "match": "(#[\\p{L}_][\\p{L}\\p{N}_]*)\\s*<([^>]*)\\.([\\p{L}\\p{N}]+)>\\s*(;)",
+      "comment": "Pattern: #word<path.ext>; — FIX: < and > are now explicit punctuation captures; path typed as string.unquoted.include-path to prevent VS Code hex-color-picker activation. Supports ./relative paths.",
+      "match": "(#[\\p{L}_][\\p{L}\\p{N}_]*)\\s*(<)([^>]*)\\.([\\p{L}\\p{N}]+)(>)\\s*(;)",
       "captures": {
         "1": { "name": "keyword.control.import.enide" },
-        "2": { "name": "entity.name.namespace.enide" },
-        "3": { "name": "string.other.extension.enide" },
-        "4": { "name": "punctuation.terminator.statement.enide" }
+        "2": { "name": "punctuation.definition.directive.begin.enide" },
+        "3": { "name": "string.unquoted.include-path.enide" },
+        "4": { "name": "constant.other.file-extension.enide" },
+        "5": { "name": "punctuation.definition.directive.end.enide" },
+        "6": { "name": "punctuation.terminator.statement.enide" }
       }
     },
 
@@ -69,9 +73,13 @@
         { "include": "#comments" },
         { "include": "#array_declare" },
         { "include": "#variable_declare" },
+        { "include": "#variable_assign" },
+        { "include": "#variable_insert" },
+        { "include": "#method_call" },
+        { "include": "#object_property_read" },
+        { "include": "#operators" },
         { "include": "#strings" },
         { "include": "#numbers" },
-        { "include": "#operators" },
         { "include": "#punctuation" },
         { "include": "#fallback_keyword" }
       ]
@@ -88,6 +96,21 @@
         "4": { "name": "meta.parameters.enide" },
         "5": { "name": "punctuation.section.parameters.end.enide" },
         "6": { "name": "punctuation.definition.block.begin.enide" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.block.end.enide" }
+      },
+      "patterns": [{ "include": "$self" }]
+    },
+
+    "named_type_block": {
+      "comment": "Pattern: keyword Name { ... } — covers class declarations and similarly-shaped named blocks. Positioned after object_block (needs '=') and function_block (needs parens) so those win when they match. e.g. 'class Person {'",
+      "begin": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\{)",
+      "end": "(\\})",
+      "beginCaptures": {
+        "1": { "name": "keyword.declaration.enide" },
+        "2": { "name": "entity.name.type.enide" },
+        "3": { "name": "punctuation.definition.block.begin.enide" }
       },
       "endCaptures": {
         "1": { "name": "punctuation.definition.block.end.enide" }
@@ -113,7 +136,7 @@
     },
 
     "naked_block": {
-      "comment": "Pattern: word { ... } — block with no params (else, finally, default, try, catch equivalents)",
+      "comment": "Pattern: word { ... } — block with no params (else, finally, default, try, constructor, catch equivalents in any language)",
       "begin": "([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\{)",
       "end": "(\\})",
       "beginCaptures": {
@@ -185,6 +208,15 @@
         "2": { "name": "keyword.operator.assignment.enide" },
         "3": { "name": "meta.variable.value.enide" },
         "4": { "name": "punctuation.terminator.statement.enide" }
+      }
+    },
+
+    "return_statement": {
+      "comment": "Pattern: word; — bare keyword statement (return/break/continue equivalents with no arguments). Only matches a single word followed immediately by semicolon with no open-paren ahead, so it doesn't shadow method_call.",
+      "match": "^\\s*([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(;)",
+      "captures": {
+        "1": { "name": "keyword.control.flow.enide" },
+        "2": { "name": "punctuation.terminator.statement.enide" }
       }
     },
 
@@ -293,7 +325,7 @@
     },
 
     "fallback_keyword": {
-      "comment": "Catch-all for standalone words not consumed by structural patterns — covers connective keywords like else/catch/finally in any language",
+      "comment": "Catch-all for standalone words not consumed by structural patterns — covers connective keywords like else/catch/finally/constructor/public/private/self in any language",
       "match": "\\b([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
       "captures": {
         "1": { "name": "keyword.other.enide" }
