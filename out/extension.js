@@ -3,41 +3,49 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.activate = activate;
 exports.deactivate = deactivate;
 const vscode = require("vscode");
-const path = require("path");
-let enideTerminal;
+const formatter_1 = require("./formatter");
 function activate(context) {
-    context.subscriptions.push(vscode.window.onDidCloseTerminal((closed) => {
-        if (closed === enideTerminal) {
-            enideTerminal = undefined;
-        }
-    }));
     const runCommand = vscode.commands.registerCommand("enide.run", () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
-            vscode.window.showErrorMessage("No open file.");
             return;
         }
         const filePath = editor.document.fileName;
-        if (!filePath.endsWith(".nd")) {
-            vscode.window.showWarningMessage("This command only works with .nd files.");
+        const terminal = vscode.window.createTerminal("ENIDE");
+        terminal.show();
+        terminal.sendText(`enide "${filePath}"`);
+    });
+    const formatter = vscode.languages.registerDocumentFormattingEditProvider({ language: "enide" }, {
+        provideDocumentFormattingEdits(document) {
+            const config = vscode.workspace.getConfiguration("editor", document.uri);
+            const tabSize = config.get("tabSize", 4);
+            const source = document.getText();
+            const formatted = (0, formatter_1.formatEnide)(source, tabSize);
+            if (formatted === source) {
+                return [];
+            }
+            const fullRange = new vscode.Range(document.positionAt(0), document.positionAt(source.length));
+            return [vscode.TextEdit.replace(fullRange, formatted)];
+        },
+    });
+    const formatOnSave = vscode.workspace.onWillSaveTextDocument((event) => {
+        if (event.document.languageId !== "enide") {
             return;
         }
-        const workspaceFolder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
-        const relativePath = (workspaceFolder
-            ? path.relative(workspaceFolder, filePath)
-            : path.basename(filePath)).replace(/\\/g, "/");
-        editor.document.save().then(() => {
-            if (!enideTerminal) {
-                enideTerminal = vscode.window.createTerminal({
-                    name: "ENIDE",
-                    cwd: workspaceFolder ?? path.dirname(filePath),
-                });
-            }
-            enideTerminal.show();
-            enideTerminal.sendText(`enide ${relativePath}`);
-        });
+        const config = vscode.workspace.getConfiguration("editor", event.document.uri);
+        if (!config.get("formatOnSave", false)) {
+            return;
+        }
+        const tabSize = config.get("tabSize", 4);
+        const source = event.document.getText();
+        const formatted = (0, formatter_1.formatEnide)(source, tabSize);
+        if (formatted === source) {
+            return;
+        }
+        const fullRange = new vscode.Range(event.document.positionAt(0), event.document.positionAt(source.length));
+        event.waitUntil(Promise.resolve([vscode.TextEdit.replace(fullRange, formatted)]));
     });
-    context.subscriptions.push(runCommand);
+    context.subscriptions.push(runCommand, formatter, formatOnSave);
 }
 function deactivate() { }
 //# sourceMappingURL=extension.js.map

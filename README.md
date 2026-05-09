@@ -1,45 +1,70 @@
 # ENIDE Language Support
 
-> Write code in your own language — ENIDE supports 100+ natural languages in a single, unified syntax.
+> Write code in your own language. ENIDE lets you program in 100+ human languages — the keywords adapt to you, not the other way around.
 
-ENIDE is a programming language where the keywords adapt to you. The same program
-can be written in English, Portuguese, Arabic, Swahili, or any of 100+ supported
-human languages — only the keywords change, never the structure. This extension
-brings full editor support for `.nd` files directly into VS Code.
+ENIDE is a programming language where reserved words are not fixed. They are defined by the human language you choose. The same program can be written in English, Portuguese, Arabic, Swahili, or any of 100+ supported languages. The structure is always identical; only the keywords change.
+
+This extension brings full editor support for `.nd` files into VS Code.
 
 ---
 
 ## Features
 
-- **Syntax highlighting** — types, variables, functions, control flow, operators, strings, and comments are all distinctly coloured in `.nd` files
-- **File icon** — `.nd` files get the ENIDE icon in the Explorer
-- **Run button** — a **▶** button appears in the editor title bar to execute the current file instantly
+### Syntax Highlighting
+
+Types, variables, functions, control flow, operators, string literals, block comments, and import directives are all distinctly coloured in `.nd` files. The grammar is position-based, so highlighting works correctly regardless of which human language you write in.
+
+### Language-Agnostic Formatter
+
+Formats `.nd` files automatically on save or on demand. Because ENIDE keywords are dynamic, the formatter works entirely from structure — no reserved words are hardcoded.
+
+- Normalises spacing around all operators (`+`, `-`, `*`, `/`, `**`, `==`, `===`, `>=`, `<=`, …)
+- Normalises comma spacing
+- Normalises block braces and continuation blocks — works with `} else {`, `} senao {`, `} sonnst {`, or any other language's equivalent
+- Normalises import directives — works with `#include`, `#incluir`, `#inclure`, or any native form
+- Protects string literals and block comments from being modified
+- Manages indentation depth based on `{` / `}` pairs
+- Collapses consecutive blank lines and trims trailing whitespace
+
+### Run Button
+
+A **▶** button appears in the editor title bar whenever a `.nd` file is open. Click it to execute the current file using the installed ENIDE runtime — no terminal needed.
+
+### Keyboard Shortcut
+
+Press **F5** with a `.nd` file focused to run it instantly.
+
+### File Icon
+
+`.nd` files display the ENIDE icon in the Explorer sidebar and file tabs.
 
 ---
 
 ## Requirements
 
 Install the ENIDE runtime before using the run button.
-Download it and find all supported languages at the [official ENIDE website](https://enide.programmer-claudio.workers.dev/).
+
+Download it and browse all supported languages at the **[official ENIDE website](https://enide.programmer-claudio.workers.dev/)**.
+
+Verify the installation:
+
+```bash
+enide version
+```
 
 ---
 
 ## Getting Started
 
-**1. Install the runtime**
-
-```sh
-# Check that ENIDE is installed
-enide version
-```
+**1. Install the ENIDE runtime** (link above)
 
 **2. Find your language**
 
-```sh
+```bash
 enide languages
 ```
 
-**3. Create a `.nd` file, include your language pack, and start coding**
+**3. Create a `.nd` file and include your language pack**
 
 ```nd
 #include<english.lang>;
@@ -51,29 +76,40 @@ function greet(string name) {
 greet("world");
 ```
 
-**4. Click ▶ or run from the terminal**
+**4. Click ▶ in the title bar, press F5, or run from the terminal**
 
-```sh
+```bash
 enide myFile.nd
+```
+
+For files with accented characters or non-Latin scripts:
+
+```bash
+enide myFile.nd utf-8
 ```
 
 ---
 
 ## Syntax Overview
 
-ENIDE covers variables, arrays, objects, functions, control flow, loops, exceptions, and classes. Below is a quick reference using the English keyword set.
-
-### Variables & arrays
+### Variables & Types
 
 ```nd
 #include<english.lang>;
 
 string  name  = "claudio";
-number  age   = 16;
-bool    adult = false;
+number  age   = 23;
+bool    adult = true;
+```
+
+### Arrays
+
+```nd
+#include<english.lang>;
 
 string fruits = ["apple", "banana", "cherry"];
-number scores = [];
+
+print(fruits[0]);
 ```
 
 ### Functions
@@ -88,7 +124,7 @@ function add(number a, number b) {
 print(add(3, 7));   /* 10 */
 ```
 
-### Control flow & loops
+### Control Flow
 
 ```nd
 #include<english.lang>;
@@ -102,27 +138,33 @@ if(score >= 90) {
 } else {
     print("Grade: F");
 }
+```
+
+### Loops
+
+```nd
+#include<english.lang>;
 
 for(number i = 0, i < 5, i++) {
     print(i);
 }
 
-while(score > 0) {
-    score -= 10;
+number x = 10;
+
+while(x > 0) {
+    x -= 2;
 }
 ```
 
-### Objects & classes
+### Objects & Classes
 
 ```nd
 #include<english.lang>;
 
 object person = {
     string name = "claudio";
-    number age  = 16;
+    number age  = 23;
 }
-
-print(person.name);
 
 class Animal {
     constructor {
@@ -139,7 +181,7 @@ object dog = new Animal("Rex", 3);
 dog.speak();
 ```
 
-### Exceptions
+### Exception Handling
 
 ```nd
 #include<english.lang>;
@@ -153,7 +195,7 @@ try {
 }
 ```
 
-### Includes & modules
+### Imports & Modules
 
 ```nd
 #include<english.lang>;
@@ -166,9 +208,9 @@ utils.helper();
 
 ---
 
-## Language-specific example
+## Writing in Another Language
 
-The structure is always identical — only the keywords change. Here is the same `greet` function in Portuguese:
+The structure is always identical — only the keywords change. Here is the same function in Portuguese:
 
 ```nd
 #incluir<portugues.lang>;
@@ -180,33 +222,35 @@ função cumprimentar(texto nome) {
 cumprimentar("mundo");
 ```
 
-Run with UTF-8 support:
+To see the full keyword reference for any language:
 
-```sh
-enide cumprimentar.nd utf-8
+```bash
+enide portuguese-g
 ```
 
 ---
 
-## Useful CLI Commands
+## CLI Reference
 
-| Command           | Description                                |
-| ----------------- | ------------------------------------------ |
-| `enide version`   | Show the installed ENIDE version           |
-| `enide languages` | List all supported human languages         |
-| `enide file.nd`   | Execute an ENIDE program                   |
+| Command | Description |
+|---|---|
+| `enide version` | Show the installed ENIDE version |
+| `enide languages` | List all supported human languages |
+| `enide file.nd` | Execute an ENIDE program |
+| `enide file.nd utf-8` | Execute with UTF-8 encoding |
 | `enide english-g` | Show full keyword reference for a language |
-| `enide english-d` | Show full translated documentation         |
+| `enide english-d` | Show full translated documentation |
+| `enide english-help` | Show help in the chosen language |
 
-Replace `english` with your chosen language name.
+Replace `english` with your chosen language name (e.g. `portuguese`, `arabic`, `swahili`).
 
 ---
 
 ## Links
 
-- [ENIDE website & guide](https://enide.programmer-claudio.workers.dev/)
+- [ENIDE website & documentation](https://enide.programmer-claudio.workers.dev/)
 - [Report an issue](https://github.com/claudiobentodaladev/enide/issues)
 
 ---
 
-_Licensed under GPL-3.0_
+*Licensed under GPL-3.0*
