@@ -1,7 +1,17 @@
 import * as vscode from "vscode";
 import * as path from "path";
 
+let enideTerminal: vscode.Terminal | undefined;
+
 export function activate(context: vscode.ExtensionContext) {
+  context.subscriptions.push(
+    vscode.window.onDidCloseTerminal((closed) => {
+      if (closed === enideTerminal) {
+        enideTerminal = undefined;
+      }
+    }),
+  );
+
   const runCommand = vscode.commands.registerCommand("enide.run", () => {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
@@ -26,13 +36,15 @@ export function activate(context: vscode.ExtensionContext) {
     ).replace(/\\/g, "/");
 
     editor.document.save().then(() => {
-      const terminal = vscode.window.createTerminal({
-        name: `ENIDE: ${path.basename(filePath)}`,
-        cwd: workspaceFolder ?? path.dirname(filePath),
-      });
+      if (!enideTerminal) {
+        enideTerminal = vscode.window.createTerminal({
+          name: "ENIDE",
+          cwd: workspaceFolder ?? path.dirname(filePath),
+        });
+      }
 
-      terminal.show();
-      terminal.sendText(`enide ${relativePath}`);
+      enideTerminal.show();
+      enideTerminal.sendText(`enide ${relativePath}`);
     });
   });
 
