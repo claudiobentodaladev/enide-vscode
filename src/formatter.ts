@@ -61,7 +61,7 @@ function formatLine(raw: string): string {
 function extractLiterals(line: string) {
   const ph: string[] = [];
 
-  let r = line.replace(/#include<[^>]*>;?/gi, (m) => {
+  let r = line.replace(/#\w+<[^>]*>/gi, (m) => {
     const k = `\x00${ph.length}\x00`;
     ph.push(m);
     return k;
@@ -86,7 +86,10 @@ function extractLiterals(line: string) {
 }
 
 function normalizeInclude(line: string): string {
-    return line.replace(/#(\w+)\s*<\s*([^>]+?)\s*>/gi, '#$1<$2>');
+  return line.replace(
+    /#(\w+)\s*<([^>]+?)>/gi,
+    (_, keyword, path) => `#${keyword}<${path.trim()}>`,
+  );
 }
 
 function normalizeOperators(line: string): string {
