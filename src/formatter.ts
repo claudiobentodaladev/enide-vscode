@@ -37,6 +37,14 @@ export function formatEnide(source: string, tabSize: number = 4): string {
     if (line.endsWith("{")) depth++;
   }
 
+  while (depth > 0) {
+    depth--;
+    if (formatted.length > 0 && formatted[formatted.length - 1] !== "") {
+      formatted.push("");
+    }
+    formatted.push(tab.repeat(depth) + "}");
+  }
+
   while (formatted.length > 0 && formatted[formatted.length - 1] === "")
     formatted.pop();
   return formatted.join("\n") + "\n";
@@ -53,9 +61,11 @@ function formatLine(raw: string): string {
   line = normalizeBlockBrace(line);
   line = normalizeElseCatch(line);
   line = line.replace(/ {2,}/g, " ").trim();
+
+  line = restore(line).trim();
   line = ensureSemicolon(line);
 
-  return restore(line).trim();
+  return line;
 }
 
 function extractLiterals(line: string) {
@@ -147,10 +157,20 @@ function normalizeElseCatch(line: string): string {
 }
 
 function ensureSemicolon(line: string): string {
-  if (!line || line.endsWith(";") || line.endsWith("{") || line.endsWith("}"))
+  if (!line) return line;
+
+  const trailingCommentMatch = line.match(/^(.*?)\s*(\/\*[\s\S]*?\*\/\s*)$/);
+  const core = trailingCommentMatch ? trailingCommentMatch[1].trim() : line;
+  const suffix = trailingCommentMatch
+    ? " " + trailingCommentMatch[2].trim()
+    : "";
+
+  if (!core || /^\/\*[\s\S]*\*\/$/.test(core)) return line;
+
+  if (core.endsWith(";") || core.endsWith("{") || core.endsWith("}"))
     return line;
-  if (/^\/\*.*\*\/$/.test(line)) return line;
-  return line + ";";
+
+  return core + ";" + suffix;
 }
 
 function isTopLevelDeclaration(line: string): boolean {
