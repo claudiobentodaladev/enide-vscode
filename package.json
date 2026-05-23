@@ -3,7 +3,7 @@
   "displayName": "ENIDE-DEV",
   "publisher": "enide-kit",
   "description": "A VS Code extension for the ENIDE programming language",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "icon": "icons/nd-icon.png",
   "engines": {
     "vscode": "^1.107.0"
@@ -68,6 +68,12 @@
         "when": "resourceExtname == .nd"
       }
     ],
+    "configurationDefaults": {
+      "[enide]": {
+        "editor.defaultFormatter": "enide-kit.enide-dev",
+        "editor.formatOnSave": true
+      }
+    },
     "configuration": {
       "title": "ENIDE",
       "properties": {
