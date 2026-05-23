@@ -3,7 +3,7 @@
   "displayName": "ENIDE-DEV",
   "publisher": "enide-kit",
   "description": "A VS Code extension for the ENIDE programming language",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "icon": "icons/nd-icon.png",
   "engines": {
     "vscode": "^1.107.0"
@@ -68,27 +68,9 @@
         "when": "resourceExtname == .nd"
       }
     ],
-    "configurationDefaults": {
-      "[enide]": {
-        "editor.defaultFormatter": "enide-kit.enide-dev",
-        "editor.formatOnSave": true
-      }
-    },
     "configuration": {
       "title": "ENIDE",
-      "properties": {
-        "enide.autoFormat": {
-          "type": "boolean",
-          "default": false,
-          "description": "Automatically format the document while typing."
-        },
-        "enide.autoFormatDelay": {
-          "type": "number",
-          "default": 3000,
-          "minimum": 1000,
-          "description": "Milliseconds of idle time before auto-format runs (default: 2000 ms)."
-        }
-      }
+      "properties": {}
     }
   },
   "scripts": {
