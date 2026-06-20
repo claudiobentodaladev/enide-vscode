@@ -4,13 +4,15 @@ exports.activate = activate;
 exports.deactivate = deactivate;
 const vscode = require("vscode");
 const path = require("path");
-let enideTerminal;
+const intellisense_1 = require("./providers/intellisense");
 function activate(context) {
-    context.subscriptions.push(vscode.window.onDidCloseTerminal((closed) => {
-        if (closed === enideTerminal) {
-            enideTerminal = undefined;
-        }
-    }));
+    // ─────────────────────────────────────────────────────────────────
+    // INICIALIZAÇÃO DO INTELLISENSE
+    // ─────────────────────────────────────────────────────────────────
+    (0, intellisense_1.registerIntelliSense)(context);
+    // ─────────────────────────────────────────────────────────────────
+    // COMANDO DE EXECUÇÃO (Sem gestão de estado do terminal)
+    // ─────────────────────────────────────────────────────────────────
     const runCommand = vscode.commands.registerCommand("enide.run", () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
@@ -27,14 +29,13 @@ function activate(context) {
             ? path.relative(workspaceFolder, filePath)
             : path.basename(filePath)).replace(/\\/g, "/");
         editor.document.save().then(() => {
-            if (!enideTerminal) {
-                enideTerminal = vscode.window.createTerminal({
-                    name: "ENIDE",
-                    cwd: workspaceFolder ?? path.dirname(filePath),
-                });
-            }
-            enideTerminal.show();
-            enideTerminal.sendText(`enide ${relativePath}`);
+            // Cria e usa o terminal directamente sem o gerir globalmente
+            const terminal = vscode.window.createTerminal({
+                name: "ENIDE",
+                cwd: workspaceFolder ?? path.dirname(filePath),
+            });
+            terminal.show();
+            terminal.sendText(`enide ${relativePath}`);
         });
     });
     context.subscriptions.push(runCommand);

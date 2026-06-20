@@ -1,0 +1,95 @@
+import * as vscode from "vscode";
+import { KwDef } from "../../intellisense";
+
+export const MATH_LIB: KwDef[] = [
+  {
+    label: "PI",
+    detail: "matemática · PI",
+    docs: "Constante **π** (3.14159…).",
+    kind: vscode.CompletionItemKind.Constant,
+  },
+  {
+    label: "Raiz",
+    detail: "Raiz(número)",
+    docs: "Raiz quadrada.\n\n```nd\nRaiz(144)  /* 12 */\n```",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Raiz(${1:número})",
+  },
+  {
+    label: "Potência",
+    detail: "Potência(base, expoente)",
+    docs: "Potenciação.\n\n```nd\nPotência(2, 10)  /* 1024 */\n```",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Potência(${1:base}, ${2:expoente})",
+  },
+  {
+    label: "Arredondar",
+    detail: "Arredondar(número)",
+    docs: "Arredonda um número ao inteiro mais próximo.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Arredondar(${1:número})",
+  },
+  {
+    label: "Aleatorio",
+    detail: "Aleatorio()",
+    docs: "Número aleatório entre 0 e 1.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Aleatorio()",
+  },
+  {
+    label: "Maximo",
+    detail: "Maximo(a, b)",
+    docs: "Retorna o **maior** dos dois valores.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Maximo(${1:a}, ${2:b})",
+  },
+  {
+    label: "Minimo",
+    detail: "Minimo(a, b)",
+    docs: "Retorna o **menor** dos dois valores.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Minimo(${1:a}, ${2:b})",
+  },
+  {
+    label: "ÉNumero",
+    detail: "ÉNumero(valor)",
+    docs: "Verifica se o valor é um **número**.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "ÉNumero(${1:valor})",
+  },
+  {
+    label: "ÉInteiro",
+    detail: "ÉInteiro(valor)",
+    docs: "Verifica se o valor é um **inteiro**.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "ÉInteiro(${1:valor})",
+  },
+  {
+    label: "ÉDecimal",
+    detail: "ÉDecimal(valor)",
+    docs: "Verifica se o valor é um **decimal**.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "ÉDecimal(${1:valor})",
+  },
+  {
+    label: "Cos",
+    detail: "Cos(ângulo)",
+    docs: "Cosseno de um ângulo em **radianos**.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Cos(${1:ângulo})",
+  },
+  {
+    label: "Sin",
+    detail: "Sin(ângulo)",
+    docs: "Seno de um ângulo em **radianos**.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Sin(${1:ângulo})",
+  },
+  {
+    label: "Tan",
+    detail: "Tan(ângulo)",
+    docs: "Tangente de um ângulo em **radianos**.",
+    kind: vscode.CompletionItemKind.Function,
+    snippet: "Tan(${1:ângulo})",
+  },
+];
