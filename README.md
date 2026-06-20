@@ -1,8 +1,8 @@
 # ENIDE Language Support
 
-> Write code in your own language. ENIDE lets you program in 100+ human languages — the keywords adapt to you, not the other way around.
+> Write code in your own language. ENIDE lets you program in 90+ human languages — the keywords adapt to you, not the other way around.
 
-ENIDE is a programming language where reserved words are not fixed. They are defined by the human language you choose. The same program can be written in English, Portuguese, Arabic, Swahili, or any of 100+ supported languages. The structure is always identical; only the keywords change.
+ENIDE is a programming language where reserved words are not fixed. They are defined by the human language you choose. The same program can be written in English, Portuguese, Arabic, Swahili, or any of 90+ supported languages. The structure is always identical; only the keywords change.
 
 This extension brings full editor support for `.nd` files into VS Code.
 
