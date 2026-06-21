@@ -1,5 +1,8 @@
 import * as vscode from "vscode";
 
+import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
+import { GrammarResolver } from "../grammarResolver";
+
 import { KwDef } from "../interfaces/keywordDef.interface";
 import { ACCESS_MODIFIERS } from "../itens/acessModifiers.item";
 import { BUILTINS } from "../itens/builtins.item";
@@ -12,28 +15,49 @@ import { DATE_LIB } from "../itens/libraries/date.lib";
 import { MATH_LIB } from "../itens/libraries/math.lib";
 import { STANDARD_LIB } from "../itens/libraries/standard.lib";
 import { STRING_LIB } from "../itens/libraries/string.lib";
+import { Normalize } from "../enide-grammar/languages/utils/unicodeNormalize";
 
-const ALL_ITEMS: KwDef[] = [
-  ...TYPES,
-  ...SENTENCES,
-  ...BUILTINS,
-  ...SPECIAL_VALUES,
-  ...WORDS,
-  ...ACCESS_MODIFIERS,
-  ...MATH_LIB,
-  ...STRING_LIB,
-  ...DATE_LIB,
-  ...STANDARD_LIB,
-  ...INCLUDES,
-];
+const WORD_PATTERN = /[#\wÀ-ÖØ-öø-ÿ]+/g;
 
-const HOVER_INDEX = new Map<string, KwDef>(
-  ALL_ITEMS.map((kw) => [kw.label, kw]),
-);
+function buildIndex(Grammar: LanguageGrammar | undefined): Map<string, KwDef> {
+  const allItems: KwDef[] = [
+    ...TYPES(Grammar),
+    ...SENTENCES(Grammar),
+    ...BUILTINS(Grammar),
+    ...SPECIAL_VALUES(Grammar),
+    ...WORDS(Grammar),
+    ...ACCESS_MODIFIERS(Grammar),
+    ...MATH_LIB(Grammar),
+    ...STRING_LIB(Grammar),
+    ...DATE_LIB(Grammar),
+    ...STANDARD_LIB(Grammar),
+    ...INCLUDES(Grammar),
+  ];
 
-const WORD_PATTERN = /[\wÀ-ÖØ-öø-ÿ#]+/g;
+  return new Map<string, KwDef>(
+    allItems.map((kw) => {
+      const key = kw.label.startsWith("#") ? kw.label.split("<")[0] : kw.label;
+      return [key, kw];
+    }),
+  );
+}
 
 export class EnideHoverProvider implements vscode.HoverProvider {
+  private readonly indexCache = new Map<string, Map<string, KwDef>>();
+
+  constructor(private readonly resolver: GrammarResolver) {}
+
+  private getIndex(document: vscode.TextDocument): Map<string, KwDef> {
+    const grammar = this.resolver(document);
+    const key = grammar?.language ?? "__none";
+
+    if (!this.indexCache.has(key)) {
+      this.indexCache.set(key, buildIndex(grammar));
+    }
+
+    return this.indexCache.get(key)!;
+  }
+
   provideHover(
     document: vscode.TextDocument,
     position: vscode.Position,
@@ -43,8 +67,12 @@ export class EnideHoverProvider implements vscode.HoverProvider {
       return undefined;
     }
 
-    const word = document.getText(range);
-    const kw = HOVER_INDEX.get(word);
+    const rawWord = document.getText(range);
+
+    const word = Normalize(rawWord.toLowerCase());
+
+    const index = this.getIndex(document);
+    const kw = index.get(word);
     if (!kw) {
       return undefined;
     }

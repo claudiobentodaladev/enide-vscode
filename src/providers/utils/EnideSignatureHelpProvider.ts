@@ -1,8 +1,39 @@
 import * as vscode from "vscode";
 
+import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
+import { GrammarResolver } from "../grammarResolver";
 import { SIG_INDEX } from "./signatures";
 
-export class EnideSignatureHelpProvider implements vscode.SignatureHelpProvider {
+export class EnideSignatureHelpProvider
+  implements vscode.SignatureHelpProvider
+{
+  private readonly sigCache = new Map<
+    string,
+    Map<string, vscode.SignatureInformation>
+  >();
+
+  constructor(private readonly resolver: GrammarResolver) {}
+
+  private getSigIndex(
+    document: vscode.TextDocument,
+  ): Map<string, vscode.SignatureInformation> | undefined {
+    const grammar = this.resolver(document);
+    if (!grammar) {
+      return undefined;
+    }
+
+    const key = grammar.language;
+    if (!this.sigCache.has(key)) {
+      const idx = SIG_INDEX(grammar);
+      if (idx) {
+        this.sigCache.set(key, idx);
+      }
+      return idx;
+    }
+
+    return this.sigCache.get(key);
+  }
+
   provideSignatureHelp(
     document: vscode.TextDocument,
     position: vscode.Position,
@@ -16,8 +47,13 @@ export class EnideSignatureHelpProvider implements vscode.SignatureHelpProvider 
       return undefined;
     }
 
+    const Sig = this.getSigIndex(document);
+    if (!Sig) {
+      return undefined;
+    }
+
     const funcName = match[1];
-    const sigInfo = SIG_INDEX.get(funcName);
+    const sigInfo = Sig.get(funcName);
     if (!sigInfo) {
       return undefined;
     }

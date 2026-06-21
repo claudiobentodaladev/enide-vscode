@@ -1,99 +1,205 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
+import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
 
-export const SENTENCES: KwDef[] = [
-  {
-    label: "função",
-    detail: "função nome(params) { }",
-    docs: "Declara uma **função**.\n\n```nd\nfunção somar(número a, número b) {\n    retornar(a + b);\n}\n```",
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "função ${1:nome}(${2:params}) {\n\t${3}\n}",
-  },
-  {
-    label: "se",
-    detail: "se(condição) { }",
-    docs: 'Condicional **se** (if).\n\n```nd\nse(idade >= 18) {\n    escreva("adulto");\n}\n```',
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "se(${1:condição}) {\n\t${2}\n}",
-  },
-  {
-    label: "senão",
-    detail: "senão { } / senão se(condição) { }",
-    docs: 'Ramo **senão** (else / else if).\n\n```nd\nse(x > 0) {\n    escreva("positivo");\n} senão se(x < 0) {\n    escreva("negativo");\n} senão {\n    escreva("zero");\n}\n```',
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "senão {\n\t${1}\n}",
-  },
-  {
-    label: "enquanto",
-    detail: "enquanto(condição) { }",
-    docs: "Ciclo **enquanto** (while).\n\n```nd\nenquanto(índice < 5) {\n    escreva(índice);\n    índice:número += 1;\n}\n```",
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "enquanto(${1:condição}) {\n\t${2}\n}",
-  },
-  {
-    label: "para",
-    detail: "para(init, condição, actualização) { }",
-    docs: "Ciclo **para** (for). Os três argumentos são separados por vírgula.\n\n```nd\npara(número i = 0, i < 5, i++) {\n    escreva(i);\n}\n```",
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet:
-      "para(número ${1:i} = ${2:0}, ${1:i} < ${3:10}, ${1:i}++) {\n\t${4}\n}",
-  },
-  {
-    label: "escolha",
-    detail: "escolha(expr) { caso / contrário }",
-    docs: 'Estrutura de seleção **escolha** (switch).\n\n```nd\nescolha(dia) {\n    caso(1) { escreva("Segunda"); }\n    caso(2) { escreva("Terça"); }\n    contrário { escreva("Outro dia"); }\n}\n```',
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet:
-      "escolha(${1:expressão}) {\n\tcaso(${2:valor}) { ${3} }\n\tcontrário { ${4} }\n}",
-  },
-  {
-    label: "caso",
-    detail: "caso(valor) { }",
-    docs: 'Declara um **caso** dentro de `escolha`.\n\n```nd\ncaso(1) { escreva("um"); }\n```',
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "caso(${1:valor}) { ${2} }",
-  },
-  {
-    label: "contrário",
-    detail: "contrário { }",
-    docs: "Ramo **contrário** executado quando nenhum `caso` coincide (default).",
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "contrário { ${1} }",
-  },
-  {
-    label: "tentar",
-    detail: "tentar { } errar { } final { }",
-    docs: 'Bloco **tentar / errar / final** (try / catch / finally).\n\n```nd\ntentar {\n    escreva("A tentar...");\n} errar {\n    escreva("Algo correu mal.");\n} final {\n    escreva("Sempre executa.");\n}\n```',
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "tentar {\n\t${1}\n} errar {\n\t${2}\n} final {\n\t${3}\n}",
-  },
-  {
-    label: "errar",
-    detail: "errar { }",
-    docs: "Bloco de **erro** executado quando ocorre uma excepção (catch).",
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "errar {\n\t${1}\n}",
-  },
-  {
-    label: "final",
-    detail: "final { }",
-    docs: "Bloco **final** — executa sempre, com ou sem erro (finally).",
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "final {\n\t${1}\n}",
-  },
-  {
-    label: "classe",
-    detail: "classe Nome { construtor { } função … }",
-    docs: 'Declara uma **classe** com construtor e métodos.\n\n```nd\nclasse Animal {\n    construtor {\n        público texto nome;\n        privado número idade;\n    }\n\n    função falar() {\n        escreva(este.nome, "faz um som.");\n    }\n}\n\nobjecto cão = criar Animal("Rex", 3);\n```',
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet:
-      "classe ${1:Nome} {\n\tconstrutor {\n\t\t${2:público texto nome;}\n\t}\n\n\t${3}\n}",
-  },
-  {
-    label: "construtor",
-    detail: "construtor { }",
-    docs: "Estrutura que permite declarar **atributos** numa classe.\n\n```nd\nconstrutor {\n    público texto nome;\n    privado número idade;\n}\n```",
-    kind: vscode.CompletionItemKind.Snippet,
-    snippet: "construtor {\n\t${1:público texto nome;}\n}",
-  },
-];
+export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
+  if (!Grammar) return [];
+  const Sentences = Grammar.methods.sentences;
+  const Builtins = Grammar.methods.method;
+  const Modifiers = Grammar.accessModifiers;
+  const Identifier = Grammar.example;
+
+  const Types = Grammar.types;
+
+  return [
+    {
+      label: Sentences.__function.main,
+      detail: Sentences.__function.main.concat(" nome(params) { }"),
+      docs: Sentences.__function.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__function.main} somar(${Types.__number.main} a, ${Types.__number.main} b) {\n    ${Builtins.__return.main}(a + b);\n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__function.main.concat(
+        " ${1:name}(${2:params}) {\n\t${3}\n}",
+      ),
+    },
+    {
+      label: Sentences.__if.main,
+      detail: Sentences.__if.main.concat("(condition) { }"),
+      docs: Sentences.__if.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__if.main}(${Identifier.__number[0]} >= 18) {\n    \n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__if.main.concat("(${1:condition}) {\n\t${2}\n}"),
+    },
+    {
+      label: Sentences.__else.main,
+      detail: Sentences.__else.main.concat(
+        " { } / ",
+        Sentences.__else.main,
+        " ",
+        Sentences.__if.main,
+        "(condition) { }",
+      ),
+      docs: Sentences.__else.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__if.main}(x > 0) {\n    ${Builtins.__print.main}("positive");\n} ${Sentences.__else.main} ${Sentences.__if.main}(x < 0) {\n    ${Builtins.__print.main}("negative");\n} ${Sentences.__else.main} {\n    ${Builtins.__print.main}("zero");\n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__else.main.concat(" {\n\t${1}\n}"),
+    },
+    {
+      label: Sentences.__while.main,
+      detail: Sentences.__while.main.concat("(condition) { }"),
+      docs: Sentences.__while.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__while.main}(${Identifier.__number[0]} < 5) {\n    ${Builtins.__print.main}(${Identifier.__number[0]});\n    ${Identifier.__number[0]}:${Types.__number.main} += 1;\n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__while.main.concat("(${1:condition}) {\n\t${2}\n}"),
+    },
+    {
+      label: Sentences.__for.main,
+      detail: Sentences.__for.main.concat("(init, condition, increment) { }"),
+      docs: Sentences.__for.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__for.main}(${Types.__number.main} i = 0, i < 5, i++) {\n    ${Builtins.__print.main}(i);\n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__for.main.concat(
+        "(",
+        Types.__number.main,
+        " ${1:i} = ${2:0}, ${1:i} < ${3:10}, ${1:i}++) {\n\t${4}\n}",
+      ),
+    },
+    {
+      label: Sentences.__switch.main,
+      detail: Sentences.__switch.main.concat(
+        "(expr) { ",
+        `${Sentences.__case.main} / ${Sentences.__default.main}`,
+        " }",
+      ),
+      docs: Sentences.__switch.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__switch.main}(dia) {\n    ${Sentences.__case.main}(1) { ${Builtins.__print.main}("Monday"); }\n    ${Sentences.__case.main}(2) { ${Builtins.__print.main}("Terça"); }\n    ${Sentences.__default.main} { ${Builtins.__print.main}("Outro dia"); }\n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__switch.main.concat(
+        "(${1:expression}) {\n\t",
+        Sentences.__case.main,
+        "(${2:value}) { ${3} }\n\t",
+        Sentences.__default.main,
+        " { ${4} }\n}",
+      ),
+    },
+    {
+      label: Sentences.__case.main,
+      detail: Sentences.__case.main.concat("(value) { }"),
+      docs: Sentences.__case.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__case.main}(1) { ${Builtins.__print.main}("um"); }\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__case.main.concat("(${1:value}) { ${2} }"),
+    },
+    {
+      label: Sentences.__default.main,
+      detail: Sentences.__default.main.concat(" { }"),
+      docs: Sentences.__default.__description.concat("."),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__default.main.concat(" { ${1} }"),
+    },
+    {
+      label: Sentences.__try.main,
+      detail: Sentences.__try.main.concat(
+        " { } ",
+        `${Sentences.__catch.main} { } ${Sentences.__finally.main}`,
+        " { }",
+      ),
+      docs: Sentences.__try.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__try.main} {\n    ${Builtins.__print.main}("A tentar...");\n} ${Sentences.__catch.main} {\n    \n} ${Sentences.__finally.main} {\n   \n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__try.main.concat(
+        " {\n\t${1}\n} ",
+        Sentences.__catch.main,
+        " {\n\t${2}\n} ",
+        Sentences.__finally.main,
+        " {\n\t${3}\n}",
+      ),
+    },
+    {
+      label: Sentences.__catch.main,
+      detail: Sentences.__catch.main.concat(" { }"),
+      docs: Sentences.__catch.__description.concat("."),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__catch.main.concat(" {\n\t${1}\n}"),
+    },
+    {
+      label: Sentences.__finally.main,
+      detail: Sentences.__finally.main.concat(" { }"),
+      docs: Sentences.__finally.__description.concat("."),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__finally.main.concat(" {\n\t${1}\n}"),
+    },
+    {
+      label: Sentences.__class.main,
+      detail: Sentences.__class.main.concat(
+        " Name { construtor { } função … }",
+      ),
+      docs: Sentences.__class.__description
+        .concat(
+          ".\n\n```nd\n",
+          `classe ${Identifier.__object[0]} {\n    ${Sentences.__constructor.main} {\n        ${Modifiers.__public.main} ${Types.__string.main} ${Identifier.__string[0]};\n        ${Modifiers.__private.main} ${Types.__number.main} ${Identifier.__number[0]};\n    }\n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__class.main.concat(
+        " ${1:Nome} {\n\t",
+        Sentences.__constructor.main,
+        " {\n\t\t${2:",
+        Modifiers.__public.main,
+        " ",
+        Types.__string.main,
+        " nome;}\n\t}\n\n\t${3}\n}",
+      ),
+    },
+    {
+      label: Sentences.__constructor.main,
+      detail: Sentences.__constructor.main.concat(" { }"),
+      docs: Sentences.__constructor.__description
+        .concat(
+          ".\n\n```nd\n",
+          `${Sentences.__constructor.main} {\n    ${Modifiers.__public.main} ${Types.__string.main} ${Identifier.__string[0]};\n    ${Modifiers.__private.main} ${Types.__number.main} ${Identifier.__number[0]};\n}\n`,
+        )
+        .concat("```"),
+      kind: vscode.CompletionItemKind.Snippet,
+      snippet: Sentences.__constructor.main.concat(
+        " {\n\t${1:",
+        Modifiers.__public.main,
+        " ",
+        Types.__string.main,
+        " nome;}\n}",
+      ),
+    },
+  ];
+};

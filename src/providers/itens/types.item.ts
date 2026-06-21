@@ -1,42 +1,59 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
+import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
 
-export const TYPES: KwDef[] = [
-  {
-    label: "número",
-    detail: "tipo número",
-    docs: "Declara uma variável do tipo **número** (inteiro ou decimal).\n\n```nd\nnúmero idade = 16;\nnúmero média = 9.5;\n```",
-    kind: vscode.CompletionItemKind.Keyword,
-  },
-  {
-    label: "texto",
-    detail: "tipo texto",
-    docs: 'Declara uma variável do tipo **texto** (string).\n\n```nd\ntexto nome = "claudio";\n```',
-    kind: vscode.CompletionItemKind.Keyword,
-  },
-  {
-    label: "bool",
-    detail: "tipo bool",
-    docs: "Declara uma variável do tipo **booleano** (`verdadeiro` ou `falso`).\n\n```nd\nbool éAdulto = falso;\n```",
-    kind: vscode.CompletionItemKind.Keyword,
-  },
-  {
-    label: "objecto",
-    detail: "tipo objecto",
-    docs: 'Declara um **objecto** estático com propriedades tipadas.\n\n```nd\nobjecto pessoa = {\n    texto nome = "claudio";\n    número idade = 16;\n}\n```',
-    kind: vscode.CompletionItemKind.Keyword,
-    snippet: 'objecto ${1:nome} = {\n\t${2:texto chave = "valor";}\n}',
-  },
-  {
-    label: "vazio",
-    detail: "tipo vazio",
-    docs: "Declara uma **função sem valor de retorno** (void).\n\n```nd\nvazio função iniciar() { ... }\n```",
-    kind: vscode.CompletionItemKind.Keyword,
-  },
-  {
-    label: "vector",
-    detail: "tipo vector",
-    docs: 'Declara uma **lista ordenada** de valores.\n\n```nd\ntexto frutas = ["maçã", "banana"];\nnúmero pontos = [];\n```',
-    kind: vscode.CompletionItemKind.Keyword,
-  },
-];
+export const TYPES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
+  if (!Grammar) return [];
+  const TypeGrmmar = Grammar.types;
+  const Identifier = Grammar.example;
+
+  return [
+    {
+      label: TypeGrmmar.__number.main,
+      detail: `${Grammar.library.__standard.__typeof.main} ${TypeGrmmar.__number.main}`,
+      docs: TypeGrmmar.__number.__description
+        .concat(
+          ".\\n\\n```nd\\n",
+          `${Identifier.__number[0]} = 17;\\n${TypeGrmmar.__number.main} ${Identifier.__number[2]} = 18.7;`,
+        )
+        .concat("\\n```"),
+      kind: vscode.CompletionItemKind.Keyword,
+    },
+    {
+      label: TypeGrmmar.__string.main,
+      detail: `${Grammar.library.__standard.__typeof.main} ${TypeGrmmar.__string.main}`,
+      docs: TypeGrmmar.__string.__description
+        .concat(".\\n\\n```nd\\n", `${Identifier.__string[0]} = "Picasso";`)
+        .concat("\\n```"),
+      kind: vscode.CompletionItemKind.Keyword,
+    },
+    {
+      label: TypeGrmmar.__boolean.main,
+      detail: `${Grammar.library.__standard.__typeof.main} ${TypeGrmmar.__boolean.main}`,
+      docs: TypeGrmmar.__boolean.__description
+        .concat(
+          `${Grammar.specialValues.__true.main} | ${Grammar.specialValues.__false.main}`,
+        )
+        .concat(
+          ".\\n\\n```nd\\n",
+          `${Identifier.__boolean[0]} = ${Grammar.specialValues.__true.main};`,
+        )
+        .concat("\\n```"),
+      kind: vscode.CompletionItemKind.Keyword,
+    },
+    {
+      label: TypeGrmmar.__object.main,
+      detail: `${Grammar.library.__standard.__typeof.main} ${TypeGrmmar.__object.main}`,
+      docs: TypeGrmmar.__object.__description
+        .concat(
+          ".\\n\\n```nd\\n",
+          `${Identifier.__object[0]} = { ${TypeGrmmar.__string.main} ${Identifier.__string[0]} = "Picasso" };`,
+        )
+        .concat("\\n```"),
+      kind: vscode.CompletionItemKind.Keyword,
+      snippet: `${TypeGrmmar.__object.main} `
+        .concat("${1:")
+        .concat(`${Identifier.__string[0]}} = {\n \n}`),
+    },
+  ];
+};

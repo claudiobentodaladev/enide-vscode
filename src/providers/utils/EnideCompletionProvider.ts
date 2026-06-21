@@ -1,5 +1,8 @@
 import * as vscode from "vscode";
 
+import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
+import { GrammarResolver } from "../grammarResolver";
+
 import { toCompletionItem } from "./toCompletionItem";
 import { ACCESS_MODIFIERS } from "../itens/acessModifiers.item";
 import { BUILTINS } from "../itens/builtins.item";
@@ -13,25 +16,43 @@ import { MATH_LIB } from "../itens/libraries/math.lib";
 import { STANDARD_LIB } from "../itens/libraries/standard.lib";
 import { STRING_LIB } from "../itens/libraries/string.lib";
 
+interface LanguageItems {
+  general: vscode.CompletionItem[];
+  includes: vscode.CompletionItem[];
+}
+
+function buildItems(Grammar: LanguageGrammar | undefined): LanguageItems {
+  return {
+    includes: INCLUDES(Grammar).map(toCompletionItem),
+    general: [
+      ...TYPES(Grammar),
+      ...SENTENCES(Grammar),
+      ...BUILTINS(Grammar),
+      ...SPECIAL_VALUES(Grammar),
+      ...WORDS(Grammar),
+      ...ACCESS_MODIFIERS(Grammar),
+      ...MATH_LIB(Grammar),
+      ...STRING_LIB(Grammar),
+      ...DATE_LIB(Grammar),
+      ...STANDARD_LIB(Grammar),
+    ].map(toCompletionItem),
+  };
+}
+
 export class EnideCompletionProvider implements vscode.CompletionItemProvider {
-  private readonly generalItems: vscode.CompletionItem[];
-  private readonly includeItems: vscode.CompletionItem[];
+  private readonly itemCache = new Map<string, LanguageItems>();
 
-  constructor() {
-    this.includeItems = INCLUDES.map(toCompletionItem);
+  constructor(private readonly resolver: GrammarResolver) {}
 
-    this.generalItems = [
-      ...TYPES,
-      ...SENTENCES,
-      ...BUILTINS,
-      ...SPECIAL_VALUES,
-      ...WORDS,
-      ...ACCESS_MODIFIERS,
-      ...MATH_LIB,
-      ...STRING_LIB,
-      ...DATE_LIB,
-      ...STANDARD_LIB,
-    ].map(toCompletionItem);
+  private getItems(document: vscode.TextDocument): LanguageItems {
+    const grammar = this.resolver(document);
+    const key = grammar?.language ?? "__none";
+
+    if (!this.itemCache.has(key)) {
+      this.itemCache.set(key, buildItems(grammar));
+    }
+
+    return this.itemCache.get(key)!;
   }
 
   provideCompletionItems(
@@ -42,10 +63,12 @@ export class EnideCompletionProvider implements vscode.CompletionItemProvider {
       .lineAt(position)
       .text.substring(0, position.character);
 
+    const items = this.getItems(document);
+
     if (/^\s*#/.test(linePrefix)) {
-      return this.includeItems;
+      return items.includes;
     }
 
-    return this.generalItems;
+    return items.general;
   }
 }

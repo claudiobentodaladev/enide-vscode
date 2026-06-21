@@ -1,30 +1,25 @@
-import config from "../../config/config.json" with { type: "json" };
 import { splitWithDelimiters } from "./splitWithDelimiters";
 import { Include } from "./include.regEx.js";
-import list from "../../languages/language-list.json" with { type: "json" };
+import { list } from "../../languages/language-list";
 import { Grammer } from "../../languages/grammar.js";
 import { norm } from "../../languages/utils/cases.string.js";
+import { EXTENSION_LANGUAGE } from "../../../../constants";
 
-export function getLanguage(EnideCode: string) {
+export function getLanguage(EnideCode: string): string {
   let Language: string = "";
 
   splitWithDelimiters(EnideCode).forEach((Code) => {
-    const instrucion = Code.match(Include);
+    const instruction = Code.match(Include);
     if (
-      Include.test(Code) &&
-      instrucion?.groups &&
-      instrucion.groups.extension === config.includes.extension.language &&
-      list.languages.includes(norm(instrucion.groups.parameter, true)) &&
-      instrucion?.groups.method.toLocaleLowerCase() ===
-        Grammer(norm(instrucion.groups.parameter, true))?.include.main
+      instruction?.groups &&
+      instruction.groups.extension === EXTENSION_LANGUAGE &&
+      list.includes(norm(instruction.groups.parameter, true)) &&
+      instruction.groups.method.toLocaleLowerCase() ===
+        Grammer(norm(instruction.groups.parameter, true))?.include.main
     ) {
-      Language = norm(instrucion.groups.parameter, true);
+      Language = norm(instruction.groups.parameter, true);
     }
   });
-
-  if (!Language) {
-    throw new SyntaxError("No language included or not exist!");
-  }
 
   return Language;
 }
