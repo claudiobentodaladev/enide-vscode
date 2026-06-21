@@ -1,11 +1,11 @@
-import { splitWithDelimiters } from "./splitWithDelimiters.js";
-import { Include } from "../../lexer/regEx/include.regEx.js";
 import config from "../../config/config.json" with { type: "json" };
+import { splitWithDelimiters } from "./splitWithDelimiters";
+import { Include } from "./include.regEx.js";
 import list from "../../languages/language-list.json" with { type: "json" };
 import { Grammer } from "../../languages/grammar.js";
 import { norm } from "../../languages/utils/cases.string.js";
 
-export async function getLanguage(EnideCode: string) {
+export function getLanguage(EnideCode: string) {
   let Language: string = "";
 
   splitWithDelimiters(EnideCode).forEach((Code) => {
