@@ -6,13 +6,7 @@ const vscode = require("vscode");
 const path = require("path");
 const intellisense_1 = require("./providers/intellisense");
 function activate(context) {
-    // ─────────────────────────────────────────────────────────────────
-    // INICIALIZAÇÃO DO INTELLISENSE
-    // ─────────────────────────────────────────────────────────────────
     (0, intellisense_1.registerIntelliSense)(context);
-    // ─────────────────────────────────────────────────────────────────
-    // COMANDO DE EXECUÇÃO (Sem gestão de estado do terminal)
-    // ─────────────────────────────────────────────────────────────────
     const runCommand = vscode.commands.registerCommand("enide.run", () => {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
@@ -29,7 +23,6 @@ function activate(context) {
             ? path.relative(workspaceFolder, filePath)
             : path.basename(filePath)).replace(/\\/g, "/");
         editor.document.save().then(() => {
-            // Cria e usa o terminal directamente sem o gerir globalmente
             const terminal = vscode.window.createTerminal({
                 name: "ENIDE",
                 cwd: workspaceFolder ?? path.dirname(filePath),
