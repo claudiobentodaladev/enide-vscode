@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { KwDef } from "../intellisense";
+import { KwDef } from "../interfaces/keywordDef.interface";
 
 export const INCLUDES: KwDef[] = [
   {

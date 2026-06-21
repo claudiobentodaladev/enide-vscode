@@ -1,0 +1,1 @@
+export const ENIDE_LANGUAGE_ID = "enide";

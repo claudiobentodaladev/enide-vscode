@@ -1,6 +1,5 @@
 import * as vscode from "vscode";
-import { KwDef } from "./intellisense";
-
+import { KwDef } from "../interfaces/keywordDef.interface";
 
 export function toCompletionItem(kw: KwDef): vscode.CompletionItem {
   const item = new vscode.CompletionItem(kw.label, kw.kind);
