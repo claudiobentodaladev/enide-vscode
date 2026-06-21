@@ -1,0 +1,258 @@
+import { Language } from "../grammar.class.js";
+import { DocStr, errorMessage, errorLabel } from "../utils/stucture.grammar.js";
+
+export const hausa = new Language({
+  language: "hausa",
+  about:
+    "ENIDE transpiler ne wanda yake ba da damar rubuta kodi a kowane harshe",
+
+  include: DocStr(
+    "Hadawa",
+    "ana amfani da shi don hada harshe, dakin karatu ko tsarin bayani daga wani fayil",
+  ),
+
+  commands: {
+    __about: DocStr("game_da", "samun bayani game da ENIDE"),
+    __help: DocStr("taimako", "ganin jerin duk umarni"),
+    __version: DocStr("fasali", "ganin fasalin ENIDE na yanzu"),
+    __languages: DocStr("harsuna", "ganin jerin duk harsuna"),
+    __documentation: DocStr("takardu", "samun takardun harshe"),
+    __grammar: DocStr("nahawu", "samun nahawun harshe"),
+  },
+
+  library: {
+    __standard: {
+      main: DocStr("tsayayye", "ayyukan tsayayyen kayan aiki"),
+      __isarray: DocStr("jera_ce", "duba idan tarin abubuwa ce"),
+      __isobject: DocStr("abu_ce", "duba idan abu ne"),
+      __typeof: DocStr("nau_in", "samun nau'in bayani"),
+      __parse: DocStr("fassara", "canza bayani daga rubutu zuwa nau'insa"),
+    },
+
+    __math: {
+      main: DocStr("lissafi", "ayyukan lissafi"),
+      __pi: DocStr("PI", "samun lambar pi"),
+      __sqrt: DocStr("tushe", "samun tushen lamba"),
+      __pow: DocStr("iko", "samun ikon lamba"),
+      __round: DocStr("kusantarwa", "kusantar da lamba"),
+      __random: DocStr("bazata", "samun lambar bazata"),
+      __max: DocStr("babba", "lamba mafi girma"),
+      __min: DocStr("kankane", "lamba mafi kankanta"),
+      __isNumber: DocStr("lamba_ce", "duba idan lamba ce"),
+      __isInteger: DocStr("cikakkiya_ce", "duba idan cikakkiyar lamba ce"),
+      __isFloat: DocStr("mai_digo_ce", "duba idan tana da digo"),
+      __cos: DocStr("Cos", "samun cosine na kusurwa cikin radian"),
+      __sin: DocStr("Sin", "samun sine na kusurwa cikin radian"),
+      __tan: DocStr("Tan", "samun tangent na kusurwa cikin radian"),
+    },
+
+    __string: {
+      main: DocStr("rubutu", "sarrafa rubutu"),
+      __length: DocStr("tsawo", "tsawon rubutu"),
+      __toUpperCase: DocStr("babbaku", "mayar da rubutu babban baki"),
+      __toLowerCase: DocStr("kananan_baki", "mayar da rubutu kananan baki"),
+      __include: DocStr(
+        "ya_kunsa",
+        "duba idan rubutu yana dauke da wani bangare",
+      ),
+      __repeat: DocStr("maimaita", "maimaita rubutu sau da yawa"),
+    },
+
+    __date: {
+      main: DocStr("kwanan_wata", "lokaci da kwanan wata"),
+      __now: DocStr("yanzu", "samun kwanan wata da lokaci na yanzu"),
+      __year: DocStr("shekara", "samun shekara"),
+      __month: DocStr("wata", "samun wata"),
+      __dayMonth: DocStr("ranar_wata", "ranar ga wata"),
+      __dayWeek: DocStr("ranar_mako", "ranar mako"),
+      __hour: DocStr("awa", "samun awa"),
+      __minute: DocStr("minti", "samun minti"),
+      __second: DocStr("sakan", "samun sakan"),
+    },
+  },
+
+  types: {
+    __number: DocStr("lamba", "bayyana lambobi"),
+    __string: DocStr("rubutu", "bayyana rubutu"),
+    __boolean: DocStr("gaskiya", "bayyana e ko a a"),
+    __object: DocStr("abu", "don bayyana abu mai tsaye"),
+    __void: DocStr("fanko", "bayyana aiki wanda ba ya dawo da wani bayani"),
+    __array: DocStr("jeri", "bayyana tsarin jeri"),
+  },
+
+  specialValues: {
+    __true: DocStr("Gaskiya", "gaskiyar boolean"),
+    __false: DocStr("Karya", "karya boolean"),
+    __null: DocStr("Babu", "rashin bayani"),
+  },
+
+  words: {
+    __new: DocStr("sabo", "samar da sabon misali na aji"),
+    __this: DocStr("wannan", "samun kaddarorin aji nasa"),
+    __extends: DocStr("gada", "bayyana cewa aji na gado daga wani aji"),
+  },
+
+  accessModifiers: {
+    __private: DocStr("sirri", "ana samunsa a cikin aji kawai"),
+    __public: DocStr("bude", "ana samunsa daga ko'ina"),
+    __protected: DocStr("kare", "ana samunsa a cikin aji da zuriyarsa"),
+    __readonly: DocStr(
+      "karanta_kawai",
+      "ana iya ba da darajarta sau daya kawai",
+    ),
+    __static: DocStr("tsaye", "na aji ne ba na misali ba"),
+  },
+
+  methods: {
+    method: {
+      __print: DocStr("buga", "nuna sakamako a allon"),
+      __scan: DocStr("karanta", "karanta bayanai daga mai amfani"),
+      __return: DocStr("dawo", "dawo da sakamako daga aiki"),
+      __break: DocStr("tsaya", "fita daga madauki"),
+      __continue: DocStr("ci_gaba", "ci gaba zuwa zagayen madauki mai zuwa"),
+    },
+
+    sentences: {
+      __function: DocStr("aiki", "fara aiki"),
+      __if: DocStr("idan", "sharadi"),
+      __else: DocStr("in_ba_haka_ba", "idan sharadi bai cika ba"),
+      __while: DocStr("muddin", "maimaitawa muddin"),
+      __for: DocStr("ga", "maimaitawa ga"),
+      __switch: DocStr("zabi", "zabar yanayi"),
+      __case: DocStr("yanayi", "yanayin zabi"),
+      __default: DocStr("asali", "yanayin asali a cikin zabin"),
+      __try: DocStr("gwada", "gwada kodi"),
+      __catch: DocStr("kama", "kama kuskure"),
+      __finally: DocStr("karshe", "karshen komai"),
+      __class: DocStr("aji", "bayyana aji"),
+      __constructor: DocStr(
+        "gina",
+        "tsari da yake ba da damar bayyana kaddarori a cikin aji",
+      ),
+    },
+  },
+
+  errors: {
+    __labels: errorLabel(
+      "Sako",
+      "Daraja",
+      "Canji",
+      "Kadara",
+      "Abu",
+      "Ana_Tsammani",
+      "An_Karba",
+      "Sanya_Tsaye",
+      "Sauye_Sauye_Biyu",
+      "Shawarwari",
+      "Token_Ba_Daidai",
+      "Tarin_Ya_Cika",
+      "Token",
+      "Karshen_Shigarwa_Ba_Tsammani",
+    ),
+    main: errorMessage("KUSKURE", "kuskuren tsarin aiki"),
+    __TypeError: errorMessage("KUSKUREN_NAUI", "nauin bayanan bai dace ba"),
+    __InitError: errorMessage(
+      "KUSKUREN_FARA",
+      "canji bai kasance an farawa ba",
+    ),
+    __ReferenceError: errorMessage(
+      "KUSKUREN_ISHARA",
+      "canji, aiki ko dakin karatu babu shi",
+    ),
+    __SyntaxError: errorMessage("KUSKUREN_TSARI", "tsarin rubutu ba daidai ba"),
+    __RangeError: errorMessage("KUSKUREN_IYAKA", "ya wuce iyaka"),
+    __URIError: errorMessage("KUSKUREN_URI", "hanyar URI ba daidai ba"),
+    __EvalError: errorMessage("KUSKUREN_EVAL", "kuskure wajen tantance kodi"),
+    __UNKNOWN_ERROR: errorMessage(
+      "KUSKURE_BOYAYYE",
+      "kuskure wanda ba a sani ba",
+    ),
+  },
+
+  example: {
+    __array: [
+      "abinci",
+      "kasashe",
+      "abubuwa",
+      "alamomi",
+      "launuka",
+      "kayayyaki",
+      "masu_amfani",
+      "rukunoni",
+      "maki",
+      "harsuna",
+    ],
+    __boolean: [
+      "hali",
+      "balagagge_ne",
+      "aiki_yana_ci_gaba",
+      "yana_ganuwa",
+      "yana_da_izini",
+      "ya_shiga",
+      "an_kunna",
+      "an_kammala",
+      "an_tabbatar",
+      "an_goge",
+    ],
+    __function: [
+      "samun_suna",
+      "samun_darajar",
+      "sarrafa_danna",
+      "loda_bayani",
+      "tsara_kwanan_wata",
+      "fassara_shigarwa",
+      "tabbatar_tsari",
+      "nuna_abun",
+      "sabunta_hali",
+      "kirga_jimla",
+    ],
+    __number: [
+      "shekaru",
+      "shekara",
+      "adadi",
+      "jimla",
+      "farashi",
+      "alama",
+      "lokaci",
+      "yawa",
+      "maki",
+      "jiran_lokaci",
+    ],
+    __object: [
+      "mutum",
+      "mai_amfani",
+      "saiti",
+      "amsa",
+      "biyan_kudin",
+      "saututtuka",
+      "bayanan_kai",
+      "adireshi",
+      "metadata",
+      "zama",
+    ],
+    __string: [
+      "suna",
+      "take",
+      "bayani",
+      "imel",
+      "kalmar_sirri",
+      "sako",
+      "alamar_rubutu",
+      "token",
+      "url",
+      "slug",
+    ],
+    __void: [
+      "shiga",
+      "fara",
+      "share",
+      "sake_saita",
+      "lalata",
+      "fita",
+      "share_ajiya",
+      "ajiye_DB",
+      "aika_imel",
+      "rubuta_tukwici",
+    ],
+  },
+});
