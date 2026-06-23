@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
 import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
+import { capitalize } from "../enide-grammar/languages/utils/cases.string";
 
 export const WORDS = (Grammar: LanguageGrammar | undefined): KwDef[] => {
   if (!Grammar) return [];
@@ -21,7 +22,11 @@ export const WORDS = (Grammar: LanguageGrammar | undefined): KwDef[] => {
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Keyword,
-      snippet: Words.__new.main.concat(" ${1:Name}(${2:arguments})"),
+      snippet: Words.__new.main.concat(
+        " ${1:",
+        capitalize(Identifier.__string[0]),
+        "}(${2:arguments})",
+      ),
     },
     {
       label: Words.__this.main,
@@ -29,14 +34,17 @@ export const WORDS = (Grammar: LanguageGrammar | undefined): KwDef[] => {
       docs: Words.__this.__description
         .concat(
           ".\n\n```nd\n",
-          `${Builtins.__print.main}(${Words.__this.main}.name);\n`,
+          `${Builtins.__print.main}(${Words.__this.main}.${Identifier.__string[0]});\n`,
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Keyword,
     },
     {
       label: Words.__extends.main,
-      detail: `${Sentences.__class.main} Children `.concat(Words.__extends.main, " dad"),
+      detail: `${Sentences.__class.main} Children `.concat(
+        Words.__extends.main,
+        " dad",
+      ),
       docs: Words.__extends.__description
         .concat(
           ".\n\n```nd\n",

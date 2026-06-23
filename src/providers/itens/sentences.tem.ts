@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
 import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
+import { capitalize } from "../enide-grammar/languages/utils/cases.string";
 
 export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
   if (!Grammar) return [];
@@ -14,7 +15,9 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
   return [
     {
       label: Sentences.__function.main,
-      detail: Sentences.__function.main.concat(" nome(params) { }"),
+      detail: Sentences.__function.main.concat(
+        ` ${Identifier.__string[0]}(params) { }`,
+      ),
       docs: Sentences.__function.__description
         .concat(
           ".\n\n```nd\n",
@@ -23,7 +26,9 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
         .concat("```"),
       kind: vscode.CompletionItemKind.Snippet,
       snippet: Sentences.__function.main.concat(
-        " ${1:name}(${2:params}) {\n\t${3}\n}",
+        " ${1:",
+        Identifier.__string[0],
+        "}(${2:params}) {\n\t${3}\n}",
       ),
     },
     {
@@ -163,9 +168,7 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
     },
     {
       label: Sentences.__class.main,
-      detail: Sentences.__class.main.concat(
-        " Name { construtor { } função … }",
-      ),
+      detail: `${Sentences.__class.main} ${capitalize(Identifier.__string[0])} { ${Sentences.__constructor.main} { } ${Sentences.__function.main} … }`,
       docs: Sentences.__class.__description
         .concat(
           ".\n\n```nd\n",

@@ -18,11 +18,13 @@ export const BUILTINS = (Grammar: LanguageGrammar | undefined): KwDef[] => {
         .concat(".\\n\\n```nd\\n", `${Builtins.__print.main}("Picasso");\\n`)
         .concat("```"),
       kind: vscode.CompletionItemKind.Function,
-      snippet: Builtins.__print.main.concat("(${1:value});"),
+      snippet: Builtins.__print.main.concat("();"),
     },
     {
       label: Builtins.__scan.main,
-      detail: Builtins.__scan.main.concat("(type, variable);"),
+      detail: Builtins.__scan.main.concat(
+        `(${StdLib.__typeof.main}, variable);`,
+      ),
       docs: Builtins.__scan.__description
         .concat(
           ".\\n\\n```nd\\n",
@@ -31,11 +33,7 @@ export const BUILTINS = (Grammar: LanguageGrammar | undefined): KwDef[] => {
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Function,
-      snippet: Builtins.__scan.main.concat(
-        "(${1:",
-        StdLib.__typeof.main,
-        "}, ${2:variable});",
-      ),
+      snippet: Builtins.__scan.main.concat("();"),
     },
     {
       label: Builtins.__return.main,
@@ -47,7 +45,7 @@ export const BUILTINS = (Grammar: LanguageGrammar | undefined): KwDef[] => {
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Keyword,
-      snippet: Builtins.__return.main.concat("(${1:value});"),
+      snippet: Builtins.__return.main.concat("();"),
     },
     {
       label: Builtins.__break.main,
