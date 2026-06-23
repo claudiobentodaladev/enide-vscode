@@ -14,7 +14,7 @@ export const INCLUDES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
       detail: "",
       docs: Include.__description,
       kind: vscode.CompletionItemKind.Module,
-      insertText: `${Include.main}<file.${EXTENSION.library}>;`,
+      insertText: `${Include.main}<file.${EXTENSION.file}>;`,
     },
     {
       label: `#${Include.main}<${Lib.__math.main.main}.${EXTENSION.library}>;`,

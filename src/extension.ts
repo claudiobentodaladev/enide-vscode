@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import * as path from "path";
 import { registerIntelliSense } from "./providers/intellisense";
+import { EXTENSION } from "./constants";
 
 let enideTerminal: vscode.Terminal | undefined;
 
@@ -23,9 +24,9 @@ export async function activate(context: vscode.ExtensionContext) {
     }
 
     const filePath = editor.document.fileName;
-    if (!filePath.endsWith(".nd")) {
+    if (!filePath.endsWith(`.${EXTENSION.file}`)) {
       vscode.window.showWarningMessage(
-        "This command only works with .nd files.",
+        `This command only works with .${EXTENSION.file} files.`,
       );
       return;
     }
