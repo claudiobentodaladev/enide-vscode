@@ -38,6 +38,7 @@ exports.deactivate = deactivate;
 const vscode = __importStar(require("vscode"));
 const path = __importStar(require("path"));
 const intellisense_1 = require("./providers/intellisense");
+const constants_1 = require("./constants");
 let enideTerminal;
 async function activate(context) {
     await (0, intellisense_1.registerIntelliSense)(context);
@@ -53,8 +54,8 @@ async function activate(context) {
             return;
         }
         const filePath = editor.document.fileName;
-        if (!filePath.endsWith(".nd")) {
-            vscode.window.showWarningMessage("This command only works with .nd files.");
+        if (!filePath.endsWith(`.${constants_1.EXTENSION.file}`)) {
+            vscode.window.showWarningMessage(`This command only works with .${constants_1.EXTENSION.file} files.`);
             return;
         }
         const workspaceFolder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
