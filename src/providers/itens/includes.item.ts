@@ -10,7 +10,7 @@ export const INCLUDES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
 
   return [
     {
-      label: `#${Include.main}<${Lib.__math.main.main}.${EXTENSION.file}>;`,
+      label: `#${Include.main}<file.${EXTENSION.file}>;`,
       detail: "",
       docs: Include.__description,
       kind: vscode.CompletionItemKind.Module,
