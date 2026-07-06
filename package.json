@@ -58,7 +58,7 @@
       },
       {
         "command": "enide.run",
-        "title": "▶ Executar ficheiro ENIDE",
+        "title": "▶ Run ENIDE file",
         "icon": "$(play)"
       }
     ],

@@ -16,18 +16,18 @@ const SIGNATURES = (Grammar: LanguageGrammar | undefined): SigDef[] => {
 
   return [
     {
-      label: `${M.__print.main}(...valores)`,
+      label: `${M.__print.main}(...values)`,
       doc: M.__print.__description,
       params: [
         {
-          label: "...valores",
-          doc: "Valores a imprimir, separados por vírgula.",
+          label: "...values",
+          doc: "",
         },
       ],
     },
 
     {
-      label: `${M.__scan.main}(${T.__number.main}, variável)`,
+      label: `${M.__scan.main}(${T.__number.main}, variable)`,
       doc: M.__scan.__description,
       params: [
         {
@@ -35,8 +35,8 @@ const SIGNATURES = (Grammar: LanguageGrammar | undefined): SigDef[] => {
           doc: `${T.__number.__description}.`,
         },
         {
-          label: "variável",
-          doc: "Variável onde guardar o valor lido.",
+          label: "variable",
+          doc: "",
         },
       ],
     },
@@ -46,8 +46,8 @@ const SIGNATURES = (Grammar: LanguageGrammar | undefined): SigDef[] => {
       doc: M.__return.__description,
       params: [
         {
-          label: "valor",
-          doc: "Expressão a retornar.",
+          label: "value",
+          doc: "",
         },
       ],
     },
@@ -64,11 +64,11 @@ const SIGNATURES = (Grammar: LanguageGrammar | undefined): SigDef[] => {
     },
 
     {
-      label: `${Lib.__math.__pow.main}(base, expoente)`,
+      label: `${Lib.__math.__pow.main}(base, expoent)`,
       doc: Lib.__math.__pow.__description,
       params: [
-        { label: "base", doc: "Valor base." },
-        { label: "expoente", doc: "Valor do expoente." },
+        { label: "base", doc: "base value" },
+        { label: "expoent", doc: "expoent value" },
       ],
     },
 
@@ -87,8 +87,8 @@ const SIGNATURES = (Grammar: LanguageGrammar | undefined): SigDef[] => {
       label: `${Lib.__math.__max.main}(a, b)`,
       doc: Lib.__math.__max.__description,
       params: [
-        { label: "a", doc: "Primeiro número." },
-        { label: "b", doc: "Segundo número." },
+        { label: "a", doc: "first number" },
+        { label: "b", doc: "second value" },
       ],
     },
 
@@ -96,8 +96,8 @@ const SIGNATURES = (Grammar: LanguageGrammar | undefined): SigDef[] => {
       label: `${Lib.__math.__min.main}(a, b)`,
       doc: Lib.__math.__min.__description,
       params: [
-        { label: "a", doc: "Primeiro número." },
-        { label: "b", doc: "Segundo número." },
+        { label: "a", doc: "first number" },
+        { label: "b", doc: "second value" },
       ],
     },
 
