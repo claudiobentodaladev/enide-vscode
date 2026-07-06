@@ -1,11 +1,14 @@
 import * as vscode from "vscode";
 import * as path from "path";
+import { EXTENSION } from "./constants";
 import {
   registerIntelliSense,
   clearGrammarCache,
 } from "./providers/intellisense";
-import { EXTENSION } from "./constants";
-import { setUtf88Enabled } from "./providers/enide-grammar/languages/utils/unicodeNormalize";
+import {
+  setUtf8Enabled,
+  isUtf8Enabled,
+} from "./providers/enide-grammar/languages/utils/unicodeNormalize";
 
 let enideTerminal: vscode.Terminal | undefined;
 
@@ -21,7 +24,7 @@ export async function activate(context: vscode.ExtensionContext) {
     UTF88_STATE_KEY,
     UTF88_DEFAULT,
   );
-  setUtf88Enabled(initialUtf88);
+  setUtf8Enabled(initialUtf88);
   await setUtf88Context(initialUtf88);
 
   await registerIntelliSense(context);
@@ -66,7 +69,9 @@ export async function activate(context: vscode.ExtensionContext) {
       }
 
       enideTerminal.show();
-      enideTerminal.sendText(`enide ${relativePath}`);
+      enideTerminal.sendText(
+        `enide ${relativePath}${isUtf8Enabled() ? "" : " utf-8"}`,
+      );
     });
   });
 
@@ -80,7 +85,7 @@ export async function activate(context: vscode.ExtensionContext) {
     const next = !current;
 
     await context.globalState.update(UTF88_STATE_KEY, next);
-    setUtf88Enabled(next);
+    setUtf8Enabled(next);
     clearGrammarCache();
     await setUtf88Context(next);
   };

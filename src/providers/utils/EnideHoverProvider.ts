@@ -17,7 +17,7 @@ import { STANDARD_LIB } from "../itens/libraries/standard.lib";
 import { STRING_LIB } from "../itens/libraries/string.lib";
 import {
   Normalize,
-  isUtf88Enabled,
+  isUtf8Enabled,
 } from "../enide-grammar/languages/utils/unicodeNormalize";
 
 const WORD_PATTERN = /[#\wÀ-ÖØ-öø-ÿ]+/g;
@@ -52,7 +52,7 @@ export class EnideHoverProvider implements vscode.HoverProvider {
 
   private getIndex(document: vscode.TextDocument): Map<string, KwDef> {
     const grammar = this.resolver(document);
-    const key = `${grammar?.language ?? "__none"}::${isUtf88Enabled() ? "1" : "0"}`;
+    const key = `${grammar?.language ?? "__none"}::${isUtf8Enabled() ? "1" : "0"}`;
 
     if (!this.indexCache.has(key)) {
       this.indexCache.set(key, buildIndex(grammar));

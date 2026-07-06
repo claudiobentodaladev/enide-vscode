@@ -37,8 +37,8 @@ exports.activate = activate;
 exports.deactivate = deactivate;
 const vscode = __importStar(require("vscode"));
 const path = __importStar(require("path"));
-const intellisense_1 = require("./providers/intellisense");
 const constants_1 = require("./constants");
+const intellisense_1 = require("./providers/intellisense");
 const unicodeNormalize_1 = require("./providers/enide-grammar/languages/utils/unicodeNormalize");
 let enideTerminal;
 const UTF88_STATE_KEY = "enide.utf88Enabled";
@@ -48,7 +48,7 @@ async function setUtf88Context(enabled) {
 }
 async function activate(context) {
     const initialUtf88 = context.globalState.get(UTF88_STATE_KEY, UTF88_DEFAULT);
-    (0, unicodeNormalize_1.setUtf88Enabled)(initialUtf88);
+    (0, unicodeNormalize_1.setUtf8Enabled)(initialUtf88);
     await setUtf88Context(initialUtf88);
     await (0, intellisense_1.registerIntelliSense)(context);
     context.subscriptions.push(vscode.window.onDidCloseTerminal((closed) => {
@@ -79,7 +79,7 @@ async function activate(context) {
                 });
             }
             enideTerminal.show();
-            enideTerminal.sendText(`enide ${relativePath}`);
+            enideTerminal.sendText(`enide ${relativePath}${(0, unicodeNormalize_1.isUtf8Enabled)() ? "" : " utf-8"}`);
         });
     });
     context.subscriptions.push(runCommand);
@@ -87,7 +87,7 @@ async function activate(context) {
         const current = context.globalState.get(UTF88_STATE_KEY, UTF88_DEFAULT);
         const next = !current;
         await context.globalState.update(UTF88_STATE_KEY, next);
-        (0, unicodeNormalize_1.setUtf88Enabled)(next);
+        (0, unicodeNormalize_1.setUtf8Enabled)(next);
         (0, intellisense_1.clearGrammarCache)();
         await setUtf88Context(next);
     };

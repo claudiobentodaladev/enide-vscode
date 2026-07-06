@@ -1,19 +1,17 @@
 import { GLOBAL_MAP } from "../GLOBALMAP.js";
 
-let utf88Enabled = false;
+let utf8Enabled = false;
 
-export function setUtf88Enabled(value: boolean): void {
-  utf88Enabled = value;
-}
+export const setUtf8Enabled = (value: boolean): void => {
+  utf8Enabled = value;
+};
 
-export function isUtf88Enabled(): boolean {
-  return utf88Enabled;
-}
+export const isUtf8Enabled = (): boolean => utf8Enabled;
 
 export function Normalize(str: string): string {
   if (!str) return "";
 
-  if (!utf88Enabled) return str;
+  if (!utf8Enabled) return str;
 
   let normalized = str
     .split("")
