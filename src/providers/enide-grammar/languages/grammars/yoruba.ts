@@ -3,8 +3,8 @@ import { DocStr, errorMessage, errorLabel } from "../utils/stucture.grammar.js";
 
 export const yoruba = new Language({
   language: "yoruba",
-  about: "ENIDE je oluyipada ti o le tumasi ti o gba laaye eto ni ede eyikeyi",
-
+  about:
+    "ENIDE je ede eto-konputa oni-ede pupo ti o je ki o le se eto ni ede eyikeyii",
   include: DocStr(
     "Pelu",
     "A maa n lo o lati fi ede tabi awon ohun ikabwe kun un",
@@ -39,9 +39,9 @@ export const yoruba = new Language({
       __isNumber: DocStr("JeNomba", "lati sayewo boya iye je nomba"),
       __isInteger: DocStr("JeNombaKun", "lati sayewo boya iye je nomba kikun"),
       __isFloat: DocStr("JeDesimali", "lati sayewo boya iye je desimali"),
-      __cos: DocStr("cos", "lati gba cosine"),
-      __sin: DocStr("sin", "lati gba sine"),
-      __tan: DocStr("tan", "lati gba tangent"),
+      __cos: DocStr("Cos", "lati gba cosine"),
+      __sin: DocStr("Sin", "lati gba sine"),
+      __tan: DocStr("Tan", "lati gba tangent"),
     },
 
     __string: {
@@ -156,25 +156,25 @@ export const yoruba = new Language({
 
   example: {
     __array: [
-      "atokun_pissa",
-      "ilu_yi",
-      "atokun_nomba",
-      "nomba_yi",
-      "awo_yi",
-      "ounje_yi",
-      "eniyan_yi",
-      "eka_yi",
-      "ami_yi",
-      "ede_yi",
+      "atokunPissa",
+      "iluYi",
+      "atokunNomba",
+      "nombaYi",
+      "awoYi",
+      "ounjeYi",
+      "eniyanYi",
+      "ekaYi",
+      "amiYi",
+      "edeYi",
     ],
     __boolean: [
       "ipo",
-      "n_sise",
-      "aye_gba",
+      "nSise",
+      "ayeGba",
       "tan",
       "fidiule",
-      "ti_pa",
-      "n_lo",
+      "tiPa",
+      "nLo",
       "pari",
       "yewo",
       "fagile",
@@ -192,11 +192,11 @@ export const yoruba = new Language({
       "fiGbogboKun",
     ],
     __number: [
-      "ojo_ori",
-      "odun_ibi",
+      "ojoOri",
+      "odunIbi",
       "apapo",
       "iyemeji",
-      "iye_owo",
+      "iyeOwo",
       "itoka",
       "akoko",
       "iye",
@@ -212,7 +212,7 @@ export const yoruba = new Language({
       "profili",
       "adireesi",
       "metadata",
-      "igba_eto",
+      "igbaEto",
       "nkan",
     ],
     __string: [
@@ -220,7 +220,7 @@ export const yoruba = new Language({
       "adireesi",
       "apejuwe",
       "imeeli",
-      "oro_igbaniwo",
+      "oroIgbaniwo",
       "ifiranse",
       "nomba",
       "kokoro",

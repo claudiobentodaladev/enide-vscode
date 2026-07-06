@@ -4,8 +4,7 @@ import { DocStr, errorMessage, errorLabel } from "../utils/stucture.grammar.js";
 export const russkiy = new Language({
   language: "russkiy",
   about:
-    "ENIDE - eto perevodimyy transpayler, pozvolyayushchiy programmirovat na lyubom yazyke",
-
+    "ENIDE - eto mnogoyazychnyy yazyk programmirovaniya, kotoryy pozvolyayet programmirovat' na lyubom yazyke",
   include: DocStr(
     "vklyuchit",
     "ispolzuyetsya dlya vklyucheniya yazykov, bibliotek ili vneshnikh moduley",
@@ -24,14 +23,14 @@ export const russkiy = new Language({
     __standard: {
       main: DocStr("standart", "dostup k bazovym sistemnym funktsiyam"),
       __isarray: DocStr(
-        "eto_spisok",
+        "EtoSpisok",
         "proveryayet, yavlyayetsya li znacheniye spiskom",
       ),
       __isobject: DocStr(
-        "eto_obekt",
+        "EtoObekt",
         "proveryayet, yavlyayetsya li znacheniye obektom",
       ),
-      __typeof: DocStr("tip_dannykh", "vozvrashchayet tip peremennoy"),
+      __typeof: DocStr("TipDannykh", "vozvrashchayet tip peremennoy"),
       __parse: DocStr(
         "analizirovat",
         "preobrazuyet tekst v sootvetstvuyushchiy tip",
@@ -40,22 +39,22 @@ export const russkiy = new Language({
     __math: {
       main: DocStr("matematika", "matematicheskiye funktsii i konstanty"),
       __pi: DocStr("PI", "znacheniye chisla Pi"),
-      __sqrt: DocStr("koren", "vychislyayet kvadratnyy koren"),
+      __sqrt: DocStr("Koren", "vychislyayet kvadratnyy koren"),
       __pow: DocStr("stepen", "vozvodit chislo v stepen"),
       __round: DocStr("okruglit", "okruglyayet do blizhayshego tselogo"),
       __random: DocStr("sluchayno", "generiruyet sluchaynoye chislo"),
       __max: DocStr("maksimum", "vozvrashchayet naibolsheye znacheniye"),
       __min: DocStr("minimum", "vozvrashchayet naimensheye znacheniye"),
       __isNumber: DocStr(
-        "eto_chislo",
+        "EtoChislo",
         "proveryayet, yavlyayetsya li znacheniye chislom",
       ),
       __isInteger: DocStr(
-        "tseloye",
+        "Tseloye",
         "proveryayet, yavlyayetsya li chislo tselym",
       ),
       __isFloat: DocStr(
-        "drobnoye",
+        "Drobnoye",
         "proveryayet, yest li u chisla drobnaya chast",
       ),
       __cos: DocStr("kos", "vychislyayet kosinus"),
@@ -66,8 +65,8 @@ export const russkiy = new Language({
     __string: {
       main: DocStr("stroka", "funktsii dlya raboty s tekstom"),
       __length: DocStr("dlina", "vozvrashchayet dlinu stroki"),
-      __toUpperCase: DocStr("v_verkhniy", "perevodit tekst v verkhniy registr"),
-      __toLowerCase: DocStr("v_nizhniy", "perevodit tekst v nizhniy registr"),
+      __toUpperCase: DocStr("VVerkhniy", "perevodit tekst v verkhniy registr"),
+      __toLowerCase: DocStr("VNizhniy", "perevodit tekst v nizhniy registr"),
       __include: DocStr(
         "soderzhit",
         "proveryayet nalichiye podstroki v tekste",
@@ -80,8 +79,8 @@ export const russkiy = new Language({
       __now: DocStr("seychas", "tekushchaya data i vremya"),
       __year: DocStr("god", "poluchit god"),
       __month: DocStr("mesyats", "poluchit mesyats"),
-      __dayMonth: DocStr("den_mesyatsa", "poluchit den v mesyatse"),
-      __dayWeek: DocStr("den_nedeli", "poluchit den nedeli"),
+      __dayMonth: DocStr("DenMesyatsa", "poluchit den v mesyatse"),
+      __dayWeek: DocStr("DenNedeli", "poluchit den nedeli"),
       __hour: DocStr("chas", "poluchit tekushchiy chas"),
       __minute: DocStr("minuta", "poluchit minuty"),
       __second: DocStr("sekunda", "poluchit sekundy"),
@@ -120,7 +119,7 @@ export const russkiy = new Language({
       "dostupno v klasse i yego naslednikakh",
     ),
     __readonly: DocStr(
-      "tolko_chteniye",
+      "TolkoChteniye",
       "znacheniye nelzya izmenit posle initsializatsii",
     ),
     __static: DocStr("staticheskiy", "prinadlezhit klassu, a ne obektu"),
@@ -170,39 +169,39 @@ export const russkiy = new Language({
       "Obekt",
       "Ozhidalos",
       "Polucheno",
-      "Prisvoyeniye_konstante",
-      "Dublirovaniye_parametra",
+      "PrisvoyeniyeKonstante",
+      "DublirovaniyeParametra",
       "Podskazka",
-      "Nevernyy_token",
-      "Perepolneniye_steka",
+      "NevernyyToken",
+      "StackOverflow",
       "Token",
-      "Neozhidannyy_konets_vvoda",
+      "NeozhidannyyKonetsVvoda",
     ),
     main: errorMessage("OSHIBKA", "obshchaya sistemnaya oshibka"),
     __TypeError: errorMessage(
-      "OSHIBKA_TIPA",
+      "OSHIBKATIPA",
       "nevernyy tip dannykh v operatsii",
     ),
     __InitError: errorMessage(
-      "OSHIBKA_INIT",
+      "OSHIBKAINIT",
       "peremennaya ne byla initsializirovana",
     ),
     __ReferenceError: errorMessage(
-      "OSHIBKA_SSYLKI",
+      "OSHIBKASSYLKI",
       "ssylka na nesushchestvuyushchuyu peremennuyu",
     ),
     __SyntaxError: errorMessage(
-      "OSHIBKA_SINTAKSISA",
+      "OSHIBKASINTAKSISA",
       "oshibka v sintaksise koda",
     ),
     __RangeError: errorMessage(
-      "OSHIBKA_DIAPAZONA",
+      "OSHIBKADIAPAZONA",
       "znacheniye vne dopustimykh predelov",
     ),
-    __URIError: errorMessage("OSHIBKA_URI", "nevernyy format URI"),
-    __EvalError: errorMessage("OSHIBKA_EVAL", "oshibka v rabote funktsii eval"),
+    __URIError: errorMessage("OSHIBKAURI", "nevernyy format URI"),
+    __EvalError: errorMessage("OSHIBKAEVAL", "oshibka v rabote funktsii eval"),
     __UNKNOWN_ERROR: errorMessage(
-      "NEIZVESTNAYA_OSHIBKA",
+      "NEIZVESTNAYAOSHIBKA",
       "proizoshla nepredvidennaya oshibka",
     ),
   },

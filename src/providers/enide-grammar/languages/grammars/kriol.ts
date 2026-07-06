@@ -4,8 +4,7 @@ import { DocStr, errorMessage, errorLabel } from "../utils/stucture.grammar.js";
 export const kriol = new Language({
   language: "kriol",
   about:
-    "ENIDE i un transpiler traduzivel ki permiti programason na kualker lingua",
-
+    "ENIDE é un língua di prugramason multilingu ki ta permiti-u prugrama na kualker língua",
   include: DocStr(
     "Inklui",
     "Pa inklui lingua, biblioteka o struktura di otus arquivos",
@@ -131,32 +130,29 @@ export const kriol = new Language({
       "Objetu",
       "Esperadu",
       "Resebidu",
-      "Atribuison Konstanti",
-      "Parametru Duplikadu",
+      "AtribuisonKonstanti",
+      "ParametruDuplikadu",
       "Dika",
-      "Token Invalidu",
-      "Estouru di Pilha",
+      "TokenInvalidu",
+      "EstouruDiPilha",
       "Token",
-      "Fim di Entrada Inesperadu",
+      "FimDiEntradaInesperadu",
     ),
     main: errorMessage("ERRU", "erru jeneral di sistema"),
-    __TypeError: errorMessage("ERRU_TIPU", "tipu invalidu na operason"),
+    __TypeError: errorMessage("ERRUTIPU", "tipu invalidu na operason"),
     __InitError: errorMessage(
-      "ERRU_INISIALIZASON",
+      "ERRUINISIALIZASON",
       "variavel ka foi inicializadu",
     ),
     __ReferenceError: errorMessage(
-      "ERRU_REFERENSIA",
+      "ERRUREFERENSIA",
       "variavel, funsaun o biblioteka ka egzisti",
     ),
-    __SyntaxError: errorMessage("ERRU_SINTAKSI", "kodiku invalidu"),
-    __RangeError: errorMessage("ERRU_LIMITI", "valor fora di limiti"),
-    __URIError: errorMessage("ERRU_URI", "URI invalidu o mal formadu"),
-    __EvalError: errorMessage("ERRU_EVAL", "erru na evaluason"),
-    __UNKNOWN_ERROR: errorMessage(
-      "ERRU_DESKUNIIDU",
-      "erru kompletu deskuniidu",
-    ),
+    __SyntaxError: errorMessage("ERRUSINTAKSI", "kodiku invalidu"),
+    __RangeError: errorMessage("ERRULIMITI", "valor fora di limiti"),
+    __URIError: errorMessage("ERRUURI", "URI invalidu o mal formadu"),
+    __EvalError: errorMessage("ERRUEVAL", "erru na evaluason"),
+    __UNKNOWN_ERROR: errorMessage("ERRUDESKUNIIDU", "erru kompletu deskuniidu"),
   },
 
   example: {
