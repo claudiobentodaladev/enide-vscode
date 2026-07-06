@@ -4,6 +4,7 @@ import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
 import { GrammarResolver } from "../grammarResolver";
 
 import { toCompletionItem } from "./toCompletionItem";
+import { isUtf88Enabled } from "../enide-grammar/languages/utils/unicodeNormalize";
 import { ACCESS_MODIFIERS } from "../itens/acessModifiers.item";
 import { BUILTINS } from "../itens/builtins.item";
 import { INCLUDES } from "../itens/includes.item";
@@ -46,7 +47,7 @@ export class EnideCompletionProvider implements vscode.CompletionItemProvider {
 
   private getItems(document: vscode.TextDocument): LanguageItems {
     const grammar = this.resolver(document);
-    const key = grammar?.language ?? "__none";
+    const key = `${grammar?.language ?? "__none"}::${isUtf88Enabled() ? "1" : "0"}`;
 
     if (!this.itemCache.has(key)) {
       this.itemCache.set(key, buildItems(grammar));

@@ -1,8 +1,8 @@
 import * as vscode from "vscode";
 
-import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
 import { GrammarResolver } from "../grammarResolver";
 import { SIG_INDEX } from "./signatures";
+import { isUtf88Enabled } from "../enide-grammar/languages/utils/unicodeNormalize";
 
 export class EnideSignatureHelpProvider
   implements vscode.SignatureHelpProvider
@@ -22,7 +22,7 @@ export class EnideSignatureHelpProvider
       return undefined;
     }
 
-    const key = grammar.language;
+    const key = `${grammar.language}::${isUtf88Enabled() ? "1" : "0"}`;
     if (!this.sigCache.has(key)) {
       const idx = SIG_INDEX(grammar);
       if (idx) {

@@ -1,23 +1,29 @@
 import * as vscode from "vscode";
 import * as path from "path";
-import { registerIntelliSense } from "./providers/intellisense";
+import {
+  registerIntelliSense,
+  clearGrammarCache,
+} from "./providers/intellisense";
 import { EXTENSION } from "./constants";
 import { setUtf88Enabled } from "./providers/enide-grammar/languages/utils/unicodeNormalize";
 
 let enideTerminal: vscode.Terminal | undefined;
-let utf88StatusBarItem: vscode.StatusBarItem;
 
 const UTF88_STATE_KEY = "enide.utf88Enabled";
 const UTF88_DEFAULT = false;
 
-function updateUtf88StatusBarText(enabled: boolean) {
-  utf88StatusBarItem.text = enabled ? "$(check) utf8-8" : "$(circle-slash) utf8-8";
-  utf88StatusBarItem.tooltip = enabled
-    ? "utf8-8: ON — click to disable Unicode normalization"
-    : "utf8-8: OFF — click to enable Unicode normalization";
+async function setUtf88Context(enabled: boolean): Promise<void> {
+  await vscode.commands.executeCommand("setContext", UTF88_STATE_KEY, enabled);
 }
 
 export async function activate(context: vscode.ExtensionContext) {
+  const initialUtf88 = context.globalState.get<boolean>(
+    UTF88_STATE_KEY,
+    UTF88_DEFAULT,
+  );
+  setUtf88Enabled(initialUtf88);
+  await setUtf88Context(initialUtf88);
+
   await registerIntelliSense(context);
 
   context.subscriptions.push(
@@ -66,37 +72,23 @@ export async function activate(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(runCommand);
 
-  // --- "utf8-8" status bar toggle ---
-  const initialUtf88 = context.globalState.get<boolean>(
-    UTF88_STATE_KEY,
-    UTF88_DEFAULT,
+  const toggleUtf88 = async () => {
+    const current = context.globalState.get<boolean>(
+      UTF88_STATE_KEY,
+      UTF88_DEFAULT,
+    );
+    const next = !current;
+
+    await context.globalState.update(UTF88_STATE_KEY, next);
+    setUtf88Enabled(next);
+    clearGrammarCache();
+    await setUtf88Context(next);
+  };
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand("enide.toggleUtf88On", toggleUtf88),
+    vscode.commands.registerCommand("enide.toggleUtf88Off", toggleUtf88),
   );
-  setUtf88Enabled(initialUtf88);
-
-  utf88StatusBarItem = vscode.window.createStatusBarItem(
-    vscode.StatusBarAlignment.Right,
-    100,
-  );
-  utf88StatusBarItem.command = "enide.toggleUtf88";
-  updateUtf88StatusBarText(initialUtf88);
-  utf88StatusBarItem.show();
-
-  const toggleUtf88Command = vscode.commands.registerCommand(
-    "enide.toggleUtf88",
-    async () => {
-      const current = context.globalState.get<boolean>(
-        UTF88_STATE_KEY,
-        UTF88_DEFAULT,
-      );
-      const next = !current;
-
-      await context.globalState.update(UTF88_STATE_KEY, next);
-      setUtf88Enabled(next);
-      updateUtf88StatusBarText(next);
-    },
-  );
-
-  context.subscriptions.push(utf88StatusBarItem, toggleUtf88Command);
 }
 
 export function deactivate() {}

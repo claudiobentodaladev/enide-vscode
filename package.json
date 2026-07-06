@@ -47,6 +47,16 @@
     ],
     "commands": [
       {
+        "command": "enide.toggleUtf88On",
+        "title": "utf-8: OFF (click to enable)",
+        "icon": "$(circle-slash)"
+      },
+      {
+        "command": "enide.toggleUtf88Off",
+        "title": "utf-8: ON (click to disable)",
+        "icon": "$(check)"
+      },
+      {
         "command": "enide.run",
         "title": "▶ Executar ficheiro ENIDE",
         "icon": "$(play)"
@@ -57,7 +67,17 @@
         {
           "command": "enide.run",
           "when": "resourceExtname == .nd",
-          "group": "navigation"
+          "group": "navigation@1"
+        },
+        {
+          "command": "enide.toggleUtf88On",
+          "when": "resourceExtname == .nd && !enide.utf88Enabled",
+          "group": "navigation@2"
+        },
+        {
+          "command": "enide.toggleUtf88Off",
+          "when": "resourceExtname == .nd && enide.utf88Enabled",
+          "group": "navigation@2"
         }
       ]
     },

@@ -7,26 +7,30 @@ import { EnideHoverProvider } from "./utils/EnideHoverProvider";
 import { EnideGrammar } from "./enide-grammar/core/enide.grammar";
 import { GrammarResolver } from "./grammarResolver";
 
+const grammarCache = new Map<string, ReturnType<typeof EnideGrammar>>();
+
+export function clearGrammarCache(): void {
+  grammarCache.clear();
+}
+
 function createGrammarResolver(
   context: vscode.ExtensionContext,
 ): GrammarResolver {
-  const cache = new Map<string, ReturnType<typeof EnideGrammar>>();
-
   context.subscriptions.push(
     vscode.workspace.onDidChangeTextDocument((e) => {
-      cache.delete(e.document.uri.toString());
+      grammarCache.delete(e.document.uri.toString());
     }),
     vscode.workspace.onDidCloseTextDocument((doc) => {
-      cache.delete(doc.uri.toString());
+      grammarCache.delete(doc.uri.toString());
     }),
   );
 
   return (document: vscode.TextDocument) => {
     const key = document.uri.toString();
-    if (!cache.has(key)) {
-      cache.set(key, EnideGrammar(document.getText()));
+    if (!grammarCache.has(key)) {
+      grammarCache.set(key, EnideGrammar(document.getText()));
     }
-    return cache.get(key);
+    return grammarCache.get(key);
   };
 }
 
