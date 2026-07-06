@@ -1,6 +1,5 @@
 import { afaanoromoo } from "./grammars/afaanoromoo.js";
 import { afrikaans } from "./grammars/afrikaans.js";
-import { alarabiyyah } from "./grammars/alarabiyyah.js";
 import { amharic } from "./grammars/amharic.js";
 import { azerbaycan } from "./grammars/azerbaycan.js";
 import { bangla } from "./grammars/bangla.js";
@@ -78,7 +77,6 @@ import { svenska } from "./grammars/svenska.js";
 import { swahili } from "./grammars/swahili.js";
 import { tagalog } from "./grammars/tagalog.js";
 import { thai } from "./grammars/thai.js";
-import { tiengviet } from "./grammars/tiengviet.js";
 import { tiv } from "./grammars/tiv.js";
 import { tsonga } from "./grammars/tsonga.js";
 import { tswana } from "./grammars/tswana.js";
@@ -94,11 +92,10 @@ import { zulu } from "./grammars/zulu.js";
 
 export default {
   afaanoromoo,
-  alarabiyyah,
   amharic,
   afrikaans,
   azerbaycan,
-  bangla, 
+  bangla,
   bosanski,
   brezhoneg,
   bulgarski,
@@ -173,7 +170,6 @@ export default {
   swahili,
   tagalog,
   thai,
-  tiengviet,
   tiv,
   tsonga,
   tswana,
