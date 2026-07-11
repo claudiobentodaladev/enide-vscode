@@ -6,8 +6,8 @@ export const yoruba = new Language({
   about:
     "ENIDE je ede eto-konputa oni-ede pupo ti o je ki o le se eto ni ede eyikeyii",
   include: DocStr(
-    "Pelu",
-    "A maa n lo o lati fi ede tabi awon ohun ikabwe kun un",
+    "FiKun",
+    "A maa n lo o lati fi ede, ile-ikawe, tabi ilana data miiran kun koodu lati inu iwe-faili miiran",
   ),
 
   commands: {
@@ -15,14 +15,14 @@ export const yoruba = new Language({
     __help: DocStr("Iranlowo", "lati gba atokun gbogbo awon ase to wa"),
     __version: DocStr("Eya", "lati gba eya lowolowo ti ENIDE"),
     __languages: DocStr("Ede", "lati gba atokun gbogbo ede ti o wa"),
-    __documentation: DocStr("Iwe", "lati gba iwe ase fun ede"),
-    __grammar: DocStr("Sintasi", "lati wo awon ofin girama fun ede"),
+    __documentation: DocStr("Alaye", "lati gba iwe alaye ase fun ede"),
+    __grammar: DocStr("Girama", "lati wo awon ofin girama fun ede"),
   },
 
   library: {
     __standard: {
-      main: DocStr("Standard", "awon ise pataki fun eto"),
-      __isarray: DocStr("JeAtokun", "se ayewo boya iye je atokun (array)"),
+      main: DocStr("Wopo", "awon ise pataki ti o wopo fun eto"),
+      __isarray: DocStr("JeAtojo", "se ayewo boya iye je atojo (array)"),
       __isobject: DocStr("JeNkan", "se ayewo boya iye je nkan (object)"),
       __typeof: DocStr("IruIyipada", "lati gba iru data ti iyipada"),
       __parse: DocStr("Tumosi", "lati yi oro pada si iru data to ye"),
@@ -30,7 +30,7 @@ export const yoruba = new Language({
     __math: {
       main: DocStr("Isiro", "lati wole si awon ise isiro"),
       __pi: DocStr("PI", "lati gba iye pi"),
-      __sqrt: DocStr("GbongboSquare", "lati gba gbongbo square"),
+      __sqrt: DocStr("Gbongbo", "lati gba gbongbo alagbara keji (square root)"),
       __pow: DocStr("Agbara", "lati gba agbara nomba kan"),
       __round: DocStr("Yika", "lati yika nomba kan"),
       __random: DocStr("Airiiro", "lati gba nomba airiiro"),
@@ -45,13 +45,10 @@ export const yoruba = new Language({
     },
 
     __string: {
-      main: DocStr("Okun", "lati wole si awon ise siatunse okun"),
+      main: DocStr("Okun", "lati wole si awon ise siatunse okun (string)"),
       __length: DocStr("Gigun", "lati gba gigun okun"),
-      __toUpperCase: DocStr("KawaItokaTobi", "lati yi okun pada si leta nla"),
-      __toLowerCase: DocStr(
-        "KawaItokaKekere",
-        "lati yi okun pada si leta kekere",
-      ),
+      __toUpperCase: DocStr("LetaNla", "lati yi okun pada si leta nla"),
+      __toLowerCase: DocStr("LetaKekere", "lati yi okun pada si leta kekere"),
       __include: DocStr("NiNinu", "se ayewo boya okun ni oro kan ninu"),
       __repeat: DocStr("Tunso", "lati tun okun so ni opo igba"),
     },
@@ -75,7 +72,7 @@ export const yoruba = new Language({
     __boolean: DocStr("Bool", "lati kede iyipada ti iru boolean"),
     __object: DocStr("Nkan", "lati kede nkan kan ti ko yipada"),
     __void: DocStr("Sofo", "ise ti ko ni iye ti o n pada"),
-    __array: DocStr("Atokun", "lati kede akojopo awon nkan"),
+    __array: DocStr("Atojo", "lati kede akojopo awon nkan (array)"),
   },
 
   specialValues: {
@@ -120,7 +117,7 @@ export const yoruba = new Language({
       __catch: DocStr("Mu", "lati kede bulooki mimu asise"),
       __finally: DocStr("Lakotan", "lati kede bulooki ti o sise laibikita"),
       __class: DocStr("Klasi", "lati kede klasi tuntun"),
-      __constructor: DocStr("Olupile", "ise pataki lati pilẹ nkan"),
+      __constructor: DocStr("Olupile", "ise pataki lati pile nkan"),
     },
   },
   errors: {
@@ -130,15 +127,15 @@ export const yoruba = new Language({
       "Iyipada",
       "OhunIni",
       "Nkan",
-      "Atiire",
-      "Arisaba",
-      "IpinleKonstanti",
-      "ParamitaTiTunlo",
+      "OhunTiAReti",
+      "OhunTiAGba",
+      "AtuntoKonstanti",
+      "ParamitaEmeji",
       "Iranlowo",
       "AmiAimo",
       "StackKun",
       "Ami",
-      "OpinVvoduAimo",
+      "OpinIwoleLojiji",
     ),
     main: errorMessage("ASISE", "Asise gbogboogbo ti eto"),
     __TypeError: errorMessage("AsiseIru", "Iru ko to ninu ise"),
@@ -156,9 +153,9 @@ export const yoruba = new Language({
 
   example: {
     __array: [
-      "atokunPissa",
+      "atojoOunje",
       "iluYi",
-      "atokunNomba",
+      "atojoNomba",
       "nombaYi",
       "awoYi",
       "ounjeYi",
