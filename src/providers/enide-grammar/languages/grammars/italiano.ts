@@ -31,7 +31,7 @@ export const italiano = new Language({
   library: {
     __standard: {
       main: DocStr("standard", "per accedere ai metodi standard utili"),
-      __isarray: DocStr("ÈArray", "per verificare se il valore è un array"),
+      __isarray: DocStr("ÈVettori", "per verificare se il valore è un vettori"),
       __isobject: DocStr(
         "ÈOggetto",
         "per verificare se il valore è un oggetto",
@@ -108,7 +108,7 @@ export const italiano = new Language({
       "vuoto",
       "per dichiarare una funzione che non restituisce valore",
     ),
-    __array: DocStr("array", "per dichiarare una struttura array"),
+    __array: DocStr("vettori", "per dichiarare una struttura vettori"),
   },
 
   specialValues: {
