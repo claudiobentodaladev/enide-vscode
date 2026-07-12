@@ -39,7 +39,6 @@ import { kanuri } from "./grammars/kanuri.js";
 import { kikongo } from "./grammars/kikongo.js";
 import { kimbundu } from "./grammars/kimbundu.js";
 import { kreyol } from "./grammars/kreyol.js";
-import { kriol } from "./grammars/kriol.js";
 import { kriolu } from "./grammars/kriolu.js";
 import { latviesu } from "./grammars/latviesu.js";
 import { lietuviu } from "./grammars/lietuviu.js";
@@ -132,7 +131,6 @@ export default {
   kikongo,
   kimbundu,
   kreyol,
-  kriol,
   kriolu,
   latviesu,
   lietuviu,
