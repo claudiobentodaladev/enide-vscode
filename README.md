@@ -44,7 +44,7 @@ Press **F5** with a `.nd` file focused to run it instantly.
 
 Install the ENIDE runtime before using the run button.
 
-Download it and browse all supported languages at the **[official ENIDE website](https://enide.programmer-claudio.workers.dev/)**.
+Download it and browse all supported languages at the **[official ENIDE website](https://enide.vercel.app/)**.
 
 Verify the installation:
 
@@ -232,15 +232,15 @@ enide portuguese-g
 
 ## CLI Reference
 
-| Command | Description |
-|---|---|
-| `enide version` | Show the installed ENIDE version |
-| `enide languages` | List all supported human languages |
-| `enide file.nd` | Execute an ENIDE program |
-| `enide file.nd utf-8` | Execute with UTF-8 encoding |
-| `enide english-g` | Show full keyword reference for a language |
-| `enide english-d` | Show full translated documentation |
-| `enide english-help` | Show help in the chosen language |
+| Command               | Description                                |
+| --------------------- | ------------------------------------------ |
+| `enide version`       | Show the installed ENIDE version           |
+| `enide languages`     | List all supported human languages         |
+| `enide file.nd`       | Execute an ENIDE program                   |
+| `enide file.nd utf-8` | Execute with UTF-8 encoding                |
+| `enide english-g`     | Show full keyword reference for a language |
+| `enide english-d`     | Show full translated documentation         |
+| `enide english-help`  | Show help in the chosen language           |
 
 Replace `english` with your chosen language name (e.g. `portuguese`, `arabic`, `swahili`).
 
@@ -248,9 +248,9 @@ Replace `english` with your chosen language name (e.g. `portuguese`, `arabic`, `
 
 ## Links
 
-- [ENIDE website & documentation](https://enide.programmer-claudio.workers.dev/)
+- [ENIDE website & documentation](https://enide.vercel.app/)
 - [Report an issue](https://github.com/claudiobentodaladev/enide/issues)
 
 ---
 
-*Licensed under GPL-3.0*
+_Licensed under GPL-3.0_
