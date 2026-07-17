@@ -66,7 +66,7 @@ enide languages
 
 **3. Create a `.nd` file and include your language pack**
 
-```nd
+```c
 #include<english.lang>;
 
 function greet(string name) {
@@ -94,7 +94,7 @@ enide myFile.nd utf-8
 
 ### Variables & Types
 
-```nd
+```c
 #include<english.lang>;
 
 string  name  = "claudio";
@@ -104,7 +104,7 @@ bool    adult = true;
 
 ### Arrays
 
-```nd
+```c
 #include<english.lang>;
 
 string fruits = ["apple", "banana", "cherry"];
@@ -114,7 +114,7 @@ print(fruits[0]);
 
 ### Functions
 
-```nd
+```c
 #include<english.lang>;
 
 function add(number a, number b) {
@@ -126,7 +126,7 @@ print(add(3, 7));   /* 10 */
 
 ### Control Flow
 
-```nd
+```c
 #include<english.lang>;
 
 number score = 72;
@@ -142,7 +142,7 @@ if(score >= 90) {
 
 ### Loops
 
-```nd
+```c
 #include<english.lang>;
 
 for(number i = 0, i < 5, i++) {
@@ -158,7 +158,7 @@ while(x > 0) {
 
 ### Objects & Classes
 
-```nd
+```c
 #include<english.lang>;
 
 object person = {
@@ -183,7 +183,7 @@ dog.speak();
 
 ### Exception Handling
 
-```nd
+```c
 #include<english.lang>;
 
 try {
@@ -197,7 +197,7 @@ try {
 
 ### Imports & Modules
 
-```nd
+```c
 #include<english.lang>;
 #include<math.lib>;
 #include<./utils.nd>;
@@ -212,7 +212,7 @@ utils.helper();
 
 The structure is always identical — only the keywords change. Here is the same function in Portuguese:
 
-```nd
+```c
 #incluir<portugues.lang>;
 
 função cumprimentar(texto nome) {
