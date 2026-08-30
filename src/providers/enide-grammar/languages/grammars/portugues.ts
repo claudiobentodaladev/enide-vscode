@@ -135,7 +135,7 @@ export const portugues = new Language({
     sentences: {
       __function: DocStr("função", "para declarar uma função"),
       __if: DocStr("se", "para declarar uma condição"),
-      __else: DocStr("senão", "para declarar uma condição alternativa"),
+      __else: DocStr("se não", "para declarar uma condição alternativa"),
       __while: DocStr("enquanto", "para declarar um ciclo enquanto"),
       __for: DocStr("para", "para declarar um ciclo de repetição"),
       __switch: DocStr("escolha", "para declarar uma estrutura de seleção"),

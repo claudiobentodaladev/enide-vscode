@@ -92,7 +92,7 @@ export const english = new Language({
 
   words: {
     __new: DocStr("new", "to create a new instance of a class"),
-    __this: DocStr("self", "to acess atribute in own class"),
+    __this: DocStr("self", "to access attribute in own class"),
     __extends: DocStr(
       "extends",
       "to declare that a class inherits from another",
@@ -140,7 +140,7 @@ export const english = new Language({
       __class: DocStr("class", "to declare a class"),
       __constructor: DocStr(
         "constructor",
-        "structure that allow declare atributes in a class",
+        "structure that allow declare attributes in a class",
       ),
     },
   },
