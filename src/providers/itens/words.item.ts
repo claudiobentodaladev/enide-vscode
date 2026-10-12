@@ -1,56 +1,46 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
-import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
-import { capitalize } from "../enide-grammar/languages/utils/cases.string";
+import { LanguageGrammar } from "../../interfaces";
+import { capitalize } from "../../utils/languages/cases.string";
+import { doc, esc } from "../utils/markdown";
 
 export const WORDS = (Grammar: LanguageGrammar | undefined): KwDef[] => {
   if (!Grammar) return [];
-  const Words = Grammar.words;
-  const Builtins = Grammar.methods.method;
-  const Types = Grammar.types;
-  const Identifier = Grammar.example;
-  const Sentences = Grammar.methods.sentences;
+
+  const W = Grammar.words;
+  const M = Grammar.methods.method;
+  const S = Grammar.methods.sentences;
+  const T = Grammar.types;
+  const Id = Grammar.example;
+  const className = capitalize(Id.__object[0]);
 
   return [
     {
-      label: Words.__new.main,
-      detail: Words.__new.main.concat(` ${Identifier.__object[0]}(args)`),
-      docs: Words.__new.__description
-        .concat(
-          ".\n\n```nd\n",
-          `${Types.__object.main} Me = ${Words.__new.main} ${Identifier.__object[0]}("Claudio", 17);\n`,
-        )
-        .concat("```"),
-      kind: vscode.CompletionItemKind.Keyword,
-      snippet: Words.__new.main.concat(
-        " ${1:",
-        capitalize(Identifier.__string[0]),
-        "}(${2:arguments})",
+      label: W.__new.main,
+      detail: `${W.__new.main} ${className}(args)`,
+      docs: doc(
+        W.__new.__description,
+        `${T.__object.main} ${Id.__object[1]} = ${W.__new.main} ${className}("Claudio", 17);`,
       ),
+      kind: vscode.CompletionItemKind.Keyword,
+      snippet: `${esc(W.__new.main)} \${1:${esc(className)}}(\${2:arguments})`,
     },
     {
-      label: Words.__this.main,
-      detail: Words.__this.main.concat(".propriedade"),
-      docs: Words.__this.__description
-        .concat(
-          ".\n\n```nd\n",
-          `${Builtins.__print.main}(${Words.__this.main}.${Identifier.__string[0]});\n`,
-        )
-        .concat("```"),
+      label: W.__this.main,
+      detail: `${W.__this.main}.${Id.__string[0]}`,
+      docs: doc(
+        W.__this.__description,
+        `${M.__print.main}(${W.__this.main}.${Id.__string[0]});`,
+      ),
       kind: vscode.CompletionItemKind.Keyword,
     },
     {
-      label: Words.__extends.main,
-      detail: `${Sentences.__class.main} Children `.concat(
-        Words.__extends.main,
-        " dad",
+      label: W.__extends.main,
+      detail: `${S.__class.main} Child ${W.__extends.main} Parent`,
+      docs: doc(
+        W.__extends.__description,
+        `${S.__class.main} Cat ${W.__extends.main} Animal {\n    ...\n}`,
       ),
-      docs: Words.__extends.__description
-        .concat(
-          ".\n\n```nd\n",
-          `${Sentences.__class.main} Cat ${Words.__extends.main} Animal {\n    ...\n}\n`,
-        )
-        .concat("```"),
       kind: vscode.CompletionItemKind.Keyword,
     },
   ];

@@ -1,41 +1,98 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
-import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
-import { EXTENSION } from "../../constants";
+import { LanguageGrammar } from "../../interfaces";
+import { Grammer, listLanguages } from "../../core/languages";
+import config from "../../core/config";
+import { doc, esc } from "../utils/markdown";
 
-export const INCLUDES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
+const EXT = config.includes.extension;
+
+export interface IncludeTarget {
+  /** Text between the angle brackets, e.g. `math.lib` */
+  file: string;
+  detail: string;
+  docs: string;
+}
+
+/** Everything that can go inside `#include<...>;` for a language. */
+export const INCLUDE_TARGETS = (
+  Grammar: LanguageGrammar | undefined,
+): IncludeTarget[] => {
   if (!Grammar) return [];
-  const Include = Grammar.include;
+
   const Lib = Grammar.library;
+
+  const libs = [
+    Lib.__standard,
+    Lib.__math,
+    Lib.__string,
+    Lib.__date,
+    Lib.__array,
+    Lib.__time,
+  ].map((lib) => ({
+    file: `${lib.main.main}.${EXT.library}`,
+    detail: lib.main.__description,
+    docs: doc(lib.main.__description),
+  }));
 
   return [
     {
-      label: `#${Include.main}<file.${EXTENSION.file}>;`,
-      detail: "",
-      docs: Include.__description,
-      kind: vscode.CompletionItemKind.Module,
-      insertText: `${Include.main}<enide.${EXTENSION.file}>;`,
+      file: `${Grammar.language}.${EXT.language}`,
+      detail: "language",
+      docs: doc(Grammar.include.__description),
     },
+    ...libs,
     {
-      label: `#${Include.main}<${Lib.__math.main.main}.${EXTENSION.library}>;`,
-      detail: Lib.__math.main.__description,
-      docs: `${Lib.__math.__pi.__description} ,${Lib.__math.__sqrt.__description}, etc.`,
-      kind: vscode.CompletionItemKind.Module,
-      insertText: `${Include.main}<${Lib.__math.main.main}.${EXTENSION.library}>;`,
-    },
-    {
-      label: `#${Include.main}<${Lib.__date.main.main}.${EXTENSION.library}>;`,
-      detail: Lib.__date.main.__description,
-      docs: `${Lib.__date.__now.__description} ,${Lib.__date.__year.__description}, etc.`,
-      kind: vscode.CompletionItemKind.Module,
-      insertText: `${Include.main}<${Lib.__date.main.main}.${EXTENSION.library}>;`,
-    },
-    {
-      label: `#${Include.main}<${Lib.__string.main.main}.${EXTENSION.library}>;`,
-      detail: Lib.__string.main.__description,
-      docs: `${Lib.__string.__length.__description} ,${Lib.__string.__toUpperCase.__description}, etc.`,
-      kind: vscode.CompletionItemKind.Module,
-      insertText: `${Include.main}<${Lib.__string.main.main}.${EXTENSION.library}>;`,
+      file: `module.${EXT.file}`,
+      detail: "module",
+      docs: doc(Grammar.include.__description),
     },
   ];
 };
+
+/** Full `#include<...>;` lines for the current language. */
+export const INCLUDES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
+  if (!Grammar) return [];
+
+  const include = Grammar.include.main;
+
+  return INCLUDE_TARGETS(Grammar).map((target) => {
+    const isModule = target.file.endsWith(`.${EXT.file}`);
+    const base = target.file.replace(/\.[^.]+$/, "");
+    const extension = target.file.slice(base.length);
+
+    return {
+      label: `#${include}<${target.file}>;`,
+      detail: target.detail,
+      docs: target.docs,
+      kind: vscode.CompletionItemKind.Module,
+      snippet: isModule
+        ? `#${esc(include)}<\${1:${esc(base)}}${esc(extension)}>;`
+        : `#${esc(include)}<${esc(target.file)}>;`,
+      filterText: `#${include}<${target.file}>;`,
+    };
+  });
+};
+
+/**
+ * Used when the file has no `#include<language.lang>;` yet: one line per
+ * language, written with that language's own `include` word.
+ */
+export const LANGUAGE_INCLUDES = (): KwDef[] =>
+  listLanguages().flatMap((key) => {
+    const grammar = Grammer(key);
+    if (!grammar) return [];
+
+    const line = `#${grammar.include.main}<${grammar.language}.${EXT.language}>;`;
+
+    return [
+      {
+        label: line,
+        detail: `language · ${grammar.language}`,
+        docs: doc(grammar.about),
+        kind: vscode.CompletionItemKind.Module,
+        snippet: esc(line),
+        filterText: line,
+      },
+    ];
+  });

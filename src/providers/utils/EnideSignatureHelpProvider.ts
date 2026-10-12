@@ -2,7 +2,8 @@ import * as vscode from "vscode";
 
 import { GrammarResolver } from "../grammarResolver";
 import { SIG_INDEX } from "./signatures";
-import { isUtf8Enabled } from "../enide-grammar/languages/utils/unicodeNormalize";
+import { Normalize, isUtf8Enabled } from "../../utils/languages/unicodeNormalize";
+import { findCallContext, isInsideStringOrComment } from "./codeContext";
 
 export class EnideSignatureHelpProvider
   implements vscode.SignatureHelpProvider
@@ -18,16 +19,12 @@ export class EnideSignatureHelpProvider
     document: vscode.TextDocument,
   ): Map<string, vscode.SignatureInformation> | undefined {
     const grammar = this.resolver(document);
-    if (!grammar) {
-      return undefined;
-    }
+    if (!grammar) return undefined;
 
     const key = `${grammar.language}::${isUtf8Enabled() ? "1" : "0"}`;
     if (!this.sigCache.has(key)) {
       const idx = SIG_INDEX(grammar);
-      if (idx) {
-        this.sigCache.set(key, idx);
-      }
+      if (idx) this.sigCache.set(key, idx);
       return idx;
     }
 
@@ -38,36 +35,27 @@ export class EnideSignatureHelpProvider
     document: vscode.TextDocument,
     position: vscode.Position,
   ): vscode.SignatureHelp | undefined {
-    const prefix = document
-      .lineAt(position)
-      .text.substring(0, position.character);
-
-    const match = prefix.match(/([\wÀ-ÖØ-öø-ÿ]+)\s*\([^)]*$/);
-    if (!match) {
-      return undefined;
-    }
-
-    const Sig = this.getSigIndex(document);
-    if (!Sig) {
-      return undefined;
-    }
-
-    const funcName = match[1];
-    const sigInfo = Sig.get(funcName);
-    if (!sigInfo) {
-      return undefined;
-    }
-
-    const argsStr = prefix.substring(prefix.lastIndexOf("(") + 1);
-    const activeParam = Math.min(
-      (argsStr.match(/,/g) ?? []).length,
-      sigInfo.parameters.length - 1,
+    const before = document.getText(
+      new vscode.Range(new vscode.Position(0, 0), position),
     );
+
+    // `print("a, b|` -> the cursor is text, not an argument list
+    if (isInsideStringOrComment(before)) return undefined;
+
+    // innermost open call, also across lines; strings/commas of nested calls are ignored
+    const call = findCallContext(before);
+    if (!call) return undefined;
+
+    const sigInfo = this.getSigIndex(document)?.get(Normalize(call.name));
+    if (!sigInfo) return undefined;
 
     const help = new vscode.SignatureHelp();
     help.signatures = [sigInfo];
     help.activeSignature = 0;
-    help.activeParameter = activeParam;
+    help.activeParameter = Math.min(
+      call.argument,
+      Math.max(sigInfo.parameters.length - 1, 0),
+    );
     return help;
   }
 }

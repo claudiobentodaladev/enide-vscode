@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { LanguageGrammar } from "./enide-grammar/languages/grammar.interface";
+import { LanguageGrammar } from "../interfaces";
 
 export type GrammarResolver = (
   document: vscode.TextDocument,

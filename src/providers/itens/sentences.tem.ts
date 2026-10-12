@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
-import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
-import { capitalize } from "../enide-grammar/languages/utils/cases.string";
+import { LanguageGrammar } from "../../interfaces";
+import { capitalize } from "../../utils/languages/cases.string";
 
 export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
   if (!Grammar) return [];
@@ -21,7 +21,7 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
       docs: Sentences.__function.__description
         .concat(
           ".\n\n```nd\n",
-          `${Sentences.__function.main} somar(${Types.__number.main} a, ${Types.__number.main} b) {\n    ${Builtins.__return.main}(a + b);\n}\n`,
+          `${Sentences.__function.main} ${Identifier.__function[0]}(${Types.__number.main} a, ${Types.__number.main} b) {\n    ${Builtins.__return.main}(a + b);\n}\n`,
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Snippet,
@@ -99,7 +99,7 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
       docs: Sentences.__switch.__description
         .concat(
           ".\n\n```nd\n",
-          `${Sentences.__switch.main}(dia) {\n    ${Sentences.__case.main}(1) { ${Builtins.__print.main}("Monday"); }\n    ${Sentences.__case.main}(2) { ${Builtins.__print.main}("Terça"); }\n    ${Sentences.__default.main} { ${Builtins.__print.main}("Outro dia"); }\n}\n`,
+          `${Sentences.__switch.main}(${Identifier.__number[0]}) {\n    ${Sentences.__case.main}(1) { ${Builtins.__print.main}("one"); }\n    ${Sentences.__case.main}(2) { ${Builtins.__print.main}("two"); }\n    ${Sentences.__default.main} { ${Builtins.__print.main}("other"); }\n}\n`,
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Snippet,
@@ -117,7 +117,7 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
       docs: Sentences.__case.__description
         .concat(
           ".\n\n```nd\n",
-          `${Sentences.__case.main}(1) { ${Builtins.__print.main}("um"); }\n`,
+          `${Sentences.__case.main}(1) { ${Builtins.__print.main}("one"); }\n`,
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Snippet,
@@ -140,7 +140,7 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
       docs: Sentences.__try.__description
         .concat(
           ".\n\n```nd\n",
-          `${Sentences.__try.main} {\n    ${Builtins.__print.main}("A tentar...");\n} ${Sentences.__catch.main} {\n    \n} ${Sentences.__finally.main} {\n   \n}\n`,
+          `${Sentences.__try.main} {\n    ${Builtins.__print.main}("trying...");\n} ${Sentences.__catch.main} {\n    \n} ${Sentences.__finally.main} {\n   \n}\n`,
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Snippet,
@@ -172,18 +172,18 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
       docs: Sentences.__class.__description
         .concat(
           ".\n\n```nd\n",
-          `classe ${Identifier.__object[0]} {\n    ${Sentences.__constructor.main} {\n        ${Modifiers.__public.main} ${Types.__string.main} ${Identifier.__string[0]};\n        ${Modifiers.__private.main} ${Types.__number.main} ${Identifier.__number[0]};\n    }\n}\n`,
+          `${Sentences.__class.main} ${capitalize(Identifier.__object[0])} {\n    ${Sentences.__constructor.main} {\n        ${Modifiers.__public.main} ${Types.__string.main} ${Identifier.__string[0]};\n        ${Modifiers.__private.main} ${Types.__number.main} ${Identifier.__number[0]};\n    }\n}\n`,
         )
         .concat("```"),
       kind: vscode.CompletionItemKind.Snippet,
       snippet: Sentences.__class.main.concat(
-        " ${1:Nome} {\n\t",
+        " ${1:" + capitalize(Identifier.__object[0]) + "} {\n\t",
         Sentences.__constructor.main,
         " {\n\t\t${2:",
         Modifiers.__public.main,
         " ",
         Types.__string.main,
-        " nome;}\n\t}\n\n\t${3}\n}",
+        " " + Identifier.__string[0] + ";}\n\t}\n\n\t${3}\n}",
       ),
     },
     {
@@ -201,7 +201,7 @@ export const SENTENCES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
         Modifiers.__public.main,
         " ",
         Types.__string.main,
-        " nome;}\n}",
+        " " + Identifier.__string[0] + ";}\n}",
       ),
     },
   ];

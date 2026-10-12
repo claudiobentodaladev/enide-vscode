@@ -7,4 +7,5 @@ export interface KwDef {
   kind: vscode.CompletionItemKind;
   snippet?: string;
   insertText?: string;
+  filterText?: string;
 }

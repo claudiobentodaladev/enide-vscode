@@ -1,68 +1,30 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
-import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
+import { LanguageGrammar } from "../../interfaces";
+import { doc } from "../utils/markdown";
 
 export const ACCESS_MODIFIERS = (
   Grammar: LanguageGrammar | undefined,
 ): KwDef[] => {
   if (!Grammar) return [];
+
   const Modifiers = Grammar.accessModifiers;
+  const T = Grammar.types;
+  const Id = Grammar.example;
 
   return [
-    {
-      label: Modifiers.__private.main,
-      detail: "Modifier: ".concat(Modifiers.__private.main),
-      docs: "Atribute **".concat(
-        Modifiers.__private.main,
-        "** — ",
-        Modifiers.__private.__description,
-        ".",
-      ),
-      kind: vscode.CompletionItemKind.Keyword,
-    },
-    {
-      label: Modifiers.__public.main,
-      detail: "Modifier: ".concat(Modifiers.__public.main),
-      docs: "Atribute **".concat(
-        Modifiers.__public.main,
-        "** — ",
-        Modifiers.__public.__description,
-        ".",
-      ),
-      kind: vscode.CompletionItemKind.Keyword,
-    },
-    {
-      label: Modifiers.__protected.main,
-      detail: "Modifier: ".concat(Modifiers.__protected.main),
-      docs: "Atribute **".concat(
-        Modifiers.__protected.main,
-        "** — ",
-        Modifiers.__protected.__description,
-        ".",
-      ),
-      kind: vscode.CompletionItemKind.Keyword,
-    },
-    {
-      label: Modifiers.__readonly.main,
-      detail: "Modifier: ".concat(Modifiers.__readonly.main),
-      docs: "Atribute **".concat(
-        Modifiers.__readonly.main,
-        "** — ",
-        Modifiers.__readonly.__description,
-        ".",
-      ),
-      kind: vscode.CompletionItemKind.Keyword,
-    },
-    {
-      label: Modifiers.__static.main,
-      detail: "Modifier: ".concat(Modifiers.__static.main),
-      docs: "Atribute **".concat(
-        Modifiers.__static.main,
-        "** — ",
-        Modifiers.__static.__description,
-        ".",
-      ),
-      kind: vscode.CompletionItemKind.Keyword,
-    },
-  ];
+    Modifiers.__private,
+    Modifiers.__public,
+    Modifiers.__protected,
+    Modifiers.__readonly,
+    Modifiers.__static,
+  ].map((modifier) => ({
+    label: modifier.main,
+    detail: `Modifier: ${modifier.main}`,
+    docs: doc(
+      modifier.__description,
+      `${modifier.main} ${T.__string.main} ${Id.__string[0]};`,
+    ),
+    kind: vscode.CompletionItemKind.Keyword,
+  }));
 };

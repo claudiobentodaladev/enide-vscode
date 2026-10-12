@@ -4,22 +4,28 @@ import { ENIDE_LANGUAGE_ID } from "../constants/index";
 import { EnideSignatureHelpProvider } from "./utils/EnideSignatureHelpProvider";
 import { EnideCompletionProvider } from "./utils/EnideCompletionProvider";
 import { EnideHoverProvider } from "./utils/EnideHoverProvider";
-import { EnideGrammar } from "./enide-grammar/core/enide.grammar";
 import { GrammarResolver } from "./grammarResolver";
+import { LanguageGrammar } from "../interfaces";
+import { Grammer, resetLanguages } from "../core/languages";
+import { getLanguageByCode } from "../utils/source";
 
-const grammarCache = new Map<string, ReturnType<typeof EnideGrammar>>();
+interface CacheEntry {
+  version: number;
+  grammar: LanguageGrammar | undefined;
+}
 
+const grammarCache = new Map<string, CacheEntry>();
+
+/** Call after the accent toggle changes: grammars are re-built with the new setting. */
 export function clearGrammarCache(): void {
   grammarCache.clear();
+  resetLanguages();
 }
 
 function createGrammarResolver(
   context: vscode.ExtensionContext,
 ): GrammarResolver {
   context.subscriptions.push(
-    vscode.workspace.onDidChangeTextDocument((e) => {
-      grammarCache.delete(e.document.uri.toString());
-    }),
     vscode.workspace.onDidCloseTextDocument((doc) => {
       grammarCache.delete(doc.uri.toString());
     }),
@@ -27,10 +33,15 @@ function createGrammarResolver(
 
   return (document: vscode.TextDocument) => {
     const key = document.uri.toString();
-    if (!grammarCache.has(key)) {
-      grammarCache.set(key, EnideGrammar(document.getText()));
-    }
-    return grammarCache.get(key);
+    const cached = grammarCache.get(key);
+
+    if (cached && cached.version === document.version) return cached.grammar;
+
+    const language = getLanguageByCode(document.getText());
+    const grammar = (language ? Grammer(language) : null) ?? undefined;
+
+    grammarCache.set(key, { version: document.version, grammar });
+    return grammar;
   };
 }
 
@@ -49,7 +60,6 @@ export async function registerIntelliSense(
       selector,
       new EnideCompletionProvider(resolver),
       "#",
-      ".",
       "<",
     ),
 

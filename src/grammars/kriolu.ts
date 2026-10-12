@@ -1,0 +1,282 @@
+import { Language } from "../core/languages/grammar.class";
+import {
+  DocStr,
+  errorStr,
+  errorLabel,
+} from "../utils/languages/stucture.grammar";
+
+export const kriolu = new Language({
+  language: "kriolu",
+  about:
+    "ENIDE é un língua di prugramasón multilingu ki ta permiti-u prugrama na kualker língua",
+  include: DocStr(
+    "Inklui",
+    "Pa inklui língua, biblioteka ô struktura di otru ficheiru",
+  ),
+
+  commands: {
+    __about: DocStr("sobre", "pa odja informasón sobre ENIDE"),
+    __help: DocStr("ajuda", "pa odja lista di tudu kumandus disponível"),
+    __version: DocStr("versón", "pa odja versón atual di ENIDE"),
+    __languages: DocStr("línguas", "pa odja lista di tudu língua disponível"),
+    __documentation: DocStr(
+      "dukumentasón",
+      "pa odja dukumentasón di un língua",
+    ),
+    __grammar: DocStr("gramátika", "pa odja gramátika di un língua"),
+  },
+
+  library: {
+    __standard: {
+      main: DocStr("padrón", "pa entra na funsóns padrón útil"),
+      __isarray: DocStr("ÉLista", "pa odja si valor é lista"),
+      __isobject: DocStr("ÉObjetu", "pa odja si valor é objetu"),
+      __typeof: DocStr("Tipu", "pa odja tipu di valor"),
+      __parse: DocStr("Analiza", "pa konverte testu pa valor korretu"),
+    },
+    __math: {
+      main: DocStr("matemátika", "pa entra na funsóns di matemátika"),
+      __pi: DocStr("PI", "pa odja valor di pi"),
+      __sqrt: DocStr("RaizKuadrádu", "pa kalkula raiz kuadrádu"),
+      __pow: DocStr("Puténsia", "pa kalkula puténsia di un númeru"),
+      __round: DocStr("Rodia", "pa rodia un númeru"),
+      __random: DocStr("Azar", "pa odja númeru di azar"),
+      __max: DocStr("Másimu", "pa odja valor másimu"),
+      __min: DocStr("Mínimu", "pa odja valor mínimu"),
+      __isNumber: DocStr("ÉNúmeru", "pa odja si valor é númeru"),
+      __isInteger: DocStr("ÉInteru", "pa odja si valor é interu"),
+      __isFloat: DocStr("ÉDesimal", "pa odja si valor é desimal"),
+      __cos: DocStr("Kos", "pa kalkula kosinus"),
+      __sin: DocStr("Sen", "pa kalkula sinus"),
+      __tan: DocStr("Tan", "pa kalkula tangente"),
+    },
+
+    __string: {
+      main: DocStr("Testu", "pa entra na funsóns di manipulasón di testu"),
+      __length: DocStr("Tamanhu", "pa odja tamanhu di testu"),
+      __toUpperCase: DocStr("PaMaiúskulu", "pa muda testu pa letra grandi"),
+      __toLowerCase: DocStr("PaMinúskulu", "pa muda testu pa letra pikininu"),
+      __include: DocStr("Kontém", "pa odja si testu kontém partidu di testu"),
+      __repeat: DocStr("Repiti", "pa repiti testu un kantidade di vez"),
+    },
+
+    __date: {
+      main: DocStr("Data", "pa entra na funsóns di data ku ora"),
+      __now: DocStr("Agora", "pa odja data ku ora atual"),
+      __year: DocStr("Anu", "pa odja anu"),
+      __month: DocStr("Mês", "pa odja mês"),
+      __dayMonth: DocStr("DiaMês", "pa odja dia di mês"),
+      __dayWeek: DocStr("DiaSimana", "pa odja dia di simana"),
+      __hour: DocStr("Ora", "pa odja ora"),
+      __minute: DocStr("Minutu", "pa odja minutu"),
+      __second: DocStr("Sigundu", "pa odja sigundu"),
+      __milliseconds: DocStr("Milisigundu", "pa odja milisigundu"),
+    },
+
+    __array: {
+      main: DocStr("lista", "pa entra na funsóns di manipulasón di lista"),
+      __addStart: DocStr(
+        "AdionaNaKumesu",
+        "Ta insiri elementus novu na kumesu di un lista, e ta devolve novu tamanhu di lista.",
+      ),
+      __addEnd: DocStr(
+        "AdionaNaFim",
+        "Ta djunta elementus novu na fin di un lista",
+      ),
+      __join: DocStr(
+        "Uni",
+        "Ta uni tudu elementus di un lista nun testu, separadu di testu di separador spesifikadu, e ta devolve testu rezultanti.",
+      ),
+      __length: DocStr("tamanhuLista", "Ta odja ô ta defini tamanhu di lista"),
+    },
+
+    __time: {
+      main: DocStr(
+        "tempu",
+        "pa entra na funsóns di tempu pa skedula ezekusón di kódigo",
+      ),
+      __timeOut: DocStr(
+        "TempuSpéradu",
+        "ta ezekuta un funsón un vez dipôs dun atrazu spesífiku na milisigundu",
+      ),
+      __timeInterval: DocStr(
+        "IntervaluDiTempu",
+        "ta ezekuta un funsón di manera repetidu na intervalus di tempu fixu na milisigundu",
+      ),
+    },
+  },
+
+  types: {
+    __number: DocStr("númeru", "pa deklara variável di tipu númeru"),
+    __string: DocStr("testu", "pa deklara variável di tipu testu"),
+    __boolean: DocStr("verdadi", "pa deklara variável di tipu berdadi ô falsu"),
+    __object: DocStr("objetu", "pa deklara un objetu estátiku"),
+    __void: DocStr("vaziu", "pa deklara funsón ki ka retorna nada"),
+    __array: DocStr("lista", "pa deklara struktura lista"),
+  },
+
+  specialValues: {
+    __true: DocStr("verdadi", "valor berdadi"),
+    __false: DocStr("falsu", "valor falsu"),
+    __null: DocStr("vaziu", "auzénsia di valor"),
+  },
+
+  words: {
+    __new: DocStr("novu", "pa kria instánsia novu di klase"),
+    __this: DocStr("es", "pa aksede atributu di klase atual"),
+    __extends: DocStr("estende", "pa deklara klase ki erda di otru"),
+  },
+
+  accessModifiers: {
+    __private: DocStr("privadu", "só aksesível dentru di klase"),
+    __public: DocStr("públiku", "aksesível di kualker lugá"),
+    __protected: DocStr("protejidu", "aksesível na klase e sub-klase"),
+    __readonly: DocStr("leSomente", "valor só pode ser atribuidu un vez"),
+    __static: DocStr("estátiku", "pertensi na klase, ka na instánsia"),
+  },
+
+  methods: {
+    method: {
+      __print: DocStr("skrebi", "pa mostra valor na ekrá"),
+      __clear: DocStr("limpa", "pa limpa ekrá"),
+      __scan: DocStr("lê", "pa lê valor di utilizadór"),
+      __return: DocStr("retorna", "pa retorna valor di funsón"),
+      __break: DocStr("para", "pa para loop"),
+      __continue: DocStr("kontinua", "pa kontinua na próximu iterasón"),
+    },
+
+    sentences: {
+      __function: DocStr("funsón", "pa deklara un funsón"),
+      __if: DocStr("si", "pa deklara un kondisón"),
+      __else: DocStr("sinó", "pa deklara kondisón alternativu"),
+      __while: DocStr("enkuantu", "pa loop enkuantu"),
+      __for: DocStr("pa", "pa loop pa"),
+      __switch: DocStr("skodji", "pa faze selesón"),
+      __case: DocStr("kasu", "pa kazu espesífiku"),
+      __default: DocStr("padrón", "pa kazu padrón"),
+      __try: DocStr("tenta", "pa tenta operasón"),
+      __catch: DocStr("kaptura", "pa trata eru"),
+      __finally: DocStr("final", "pa blok final"),
+      __class: DocStr("klase", "pa deklara un klase"),
+      __constructor: DocStr(
+        "konstruktór",
+        "struktura pa inisializa atributu na klase",
+      ),
+    },
+  },
+
+  errors: {
+    __labels: errorLabel(
+      "Mensajen",
+      "Valor",
+      "Variável",
+      "Propriedade",
+      "Objetu",
+      "Esperadu",
+      "Resebidu",
+      "AtribuisonKonstanti",
+      "ParametruDuplikadu",
+      "Sugestón",
+      "TokenInválidu",
+      "EstouruDiPila",
+      "Token",
+      "FimDiEntradaInesperadu",
+    ),
+    main: errorStr("ERU", "Eru di sistema"),
+    __TypeError: errorStr("ERUTIPU", "Tipu inválidu"),
+    __InitError: errorStr("ERUINISIALIZASÓN", "Variável ka foi inisializadu"),
+    __ReferenceError: errorStr("ERUREFERÉNSIA", "Variável ka izisti"),
+    __SyntaxError: errorStr("ERUSINTAXI", "Kódigo inválidu"),
+    __RangeError: errorStr("ERULIMITI", "Valor fora di limiti"),
+    __URIError: errorStr("ERUURI", "URI inválidu"),
+    __EvalError: errorStr("ERUEVAL", "Eru di avaliasón"),
+    __UNKNOWN_ERROR: errorStr("ERUDISKONHESIDU", "Eru diskonhesidu"),
+  },
+
+  example: {
+    __array: [
+      "kumida",
+      "pais",
+      "artigu",
+      "etiketa",
+      "kor",
+      "produtu",
+      "utilizadór",
+      "kategoria",
+      "pontu",
+      "língua",
+    ],
+    __boolean: [
+      "ativu",
+      "adultu",
+      "abertu",
+      "vizível",
+      "tenPermisón",
+      "staLigadu",
+      "ativadu",
+      "finalizadu",
+      "verifikadu",
+      "apagadu",
+    ],
+    __function: [
+      "odjaNome",
+      "odjaValor",
+      "lista",
+      "buskaDadu",
+      "formataDadu",
+      "analizaEntrada",
+      "validaFormuláriu",
+      "atualizaArtigu",
+      "atualizaStadu",
+      "kalkulaTotal",
+    ],
+    __number: [
+      "idade",
+      "anu",
+      "média",
+      "total",
+      "prejuízu",
+      "índisi",
+      "durasón",
+      "kantidade",
+      "pontu",
+      "tempu",
+    ],
+    __object: [
+      "pessoa",
+      "utilizadór",
+      "konfigurasón",
+      "resposta",
+      "pagamentu",
+      "ajusti",
+      "perfil",
+      "endereku",
+      "metadadu",
+      "sesasón",
+    ],
+    __string: [
+      "nome",
+      "títulu",
+      "diskrison",
+      "email",
+      "senha",
+      "mensajen",
+      "etiketa",
+      "token",
+      "url",
+      "slug",
+    ],
+    __void: [
+      "entraNaSistema",
+      "inisia",
+      "limpa",
+      "reinisia",
+      "destrui",
+      "saiDiSistema",
+      "limpaMemória",
+      "salva",
+      "mandaEmail",
+      "entra",
+    ],
+  },
+});

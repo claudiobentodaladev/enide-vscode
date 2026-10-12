@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import * as path from "path";
 import { EXTENSION } from "./constants";
+import config from "./core/config";
 import {
   registerIntelliSense,
   clearGrammarCache,
@@ -8,9 +9,15 @@ import {
 import {
   setUtf8Enabled,
   isUtf8Enabled,
-} from "./providers/enide-grammar/languages/utils/unicodeNormalize";
+} from "./utils/languages/unicodeNormalize";
 
 let enideTerminal: vscode.Terminal | undefined;
+
+/** Wraps the argument in double quotes only when the shell would split or expand it. */
+function quoteArg(arg: string): string {
+  if (/^[\w@%+=:,./-]+$/.test(arg)) return arg;
+  return `"${arg.replace(/(["\\$`])/g, "\\$1")}"`;
+}
 
 const UTF88_STATE_KEY = "enide.utf88Enabled";
 const UTF88_DEFAULT = false;
@@ -70,7 +77,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
       enideTerminal.show();
       enideTerminal.sendText(
-        `enide ${relativePath}${isUtf8Enabled() ? "" : " utf-8"}`,
+        `${config.name} ${quoteArg(relativePath)}${isUtf8Enabled() ? "" : ` ${config.unicode["UTF-8"]}`}`,
       );
     });
   });

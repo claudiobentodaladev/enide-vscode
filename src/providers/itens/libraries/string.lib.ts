@@ -1,46 +1,20 @@
-import * as vscode from "vscode";
 import { KwDef } from "../../interfaces/keywordDef.interface";
-import { LanguageGrammar } from "../../enide-grammar/languages/grammar.interface";
+import { LanguageGrammar } from "../../../interfaces";
+import { libFunction } from "./lib.helpers";
 
 export const STRING_LIB = (Grammar: LanguageGrammar | undefined): KwDef[] => {
   if (!Grammar) return [];
-  const StringLib = Grammar.library.__string;
+
+  const S = Grammar.library.__string;
+  const print = Grammar.methods.method.__print.main;
+  const fn = (entry: typeof S.__length, params: string[], example: string) =>
+    libFunction(Grammar, S.main, entry, params, example);
 
   return [
-    {
-      label: StringLib.__length.main,
-      detail: StringLib.__length.main.concat("(str)"),
-      docs: StringLib.__length.__description.concat("."),
-      kind: vscode.CompletionItemKind.Function,
-      snippet: StringLib.__length.main.concat("(${1:str})"),
-    },
-    {
-      label: StringLib.__toUpperCase.main,
-      detail: StringLib.__toUpperCase.main.concat("(str)"),
-      docs: StringLib.__toUpperCase.__description.concat("."),
-      kind: vscode.CompletionItemKind.Function,
-      snippet: StringLib.__toUpperCase.main.concat("(${1:str})"),
-    },
-    {
-      label: StringLib.__toLowerCase.main,
-      detail: StringLib.__toLowerCase.main.concat("(str)"),
-      docs: StringLib.__toLowerCase.__description.concat("."),
-      kind: vscode.CompletionItemKind.Function,
-      snippet: StringLib.__toLowerCase.main.concat("(${1:str})"),
-    },
-    {
-      label: StringLib.__include.main,
-      detail: StringLib.__include.main.concat("(str, sub)"),
-      docs: StringLib.__include.__description.concat("."),
-      kind: vscode.CompletionItemKind.Function,
-      snippet: StringLib.__include.main.concat("(${1:str}, ${2:substring})"),
-    },
-    {
-      label: StringLib.__repeat.main,
-      detail: StringLib.__repeat.main.concat("(str, n)"),
-      docs: StringLib.__repeat.__description.concat("."),
-      kind: vscode.CompletionItemKind.Function,
-      snippet: StringLib.__repeat.main.concat("(${1:str}, ${2:vezes})"),
-    },
+    fn(S.__length, ["text"], `${print}(${S.__length.main}("enide"));  /* 5 */`),
+    fn(S.__toUpperCase, ["text"], `${print}(${S.__toUpperCase.main}("enide"));`),
+    fn(S.__toLowerCase, ["text"], `${print}(${S.__toLowerCase.main}("ENIDE"));`),
+    fn(S.__include, ["text", "part"], `${print}(${S.__include.main}("ENIDE", "EN"));`),
+    fn(S.__repeat, ["text", "times"], `${print}(${S.__repeat.main}("ENIDE ", 3));`),
   ];
 };

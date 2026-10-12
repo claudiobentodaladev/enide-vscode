@@ -1,30 +1,37 @@
 import * as vscode from "vscode";
 import { KwDef } from "../interfaces/keywordDef.interface";
-import { LanguageGrammar } from "../enide-grammar/languages/grammar.interface";
+import { LanguageGrammar } from "../../interfaces";
+import { doc } from "../utils/markdown";
 
 export const SPECIAL_VALUES = (
   Grammar: LanguageGrammar | undefined,
 ): KwDef[] => {
   if (!Grammar) return [];
-  const SpecialVals = Grammar.specialValues;
+
+  const V = Grammar.specialValues;
+  const T = Grammar.types;
+  const Id = Grammar.example;
 
   return [
     {
-      label: SpecialVals.__true.main,
-      detail: "Boolean ".concat(SpecialVals.__true.main),
-      docs: SpecialVals.__true.__description.concat("."),
+      label: V.__true.main,
+      detail: `${T.__boolean.main} ${V.__true.main}`,
+      docs: doc(V.__true.__description),
       kind: vscode.CompletionItemKind.Value,
     },
     {
-      label: SpecialVals.__false.main,
-      detail: "Boolean ".concat(SpecialVals.__false.main),
-      docs: SpecialVals.__false.__description.concat("."),
+      label: V.__false.main,
+      detail: `${T.__boolean.main} ${V.__false.main}`,
+      docs: doc(V.__false.__description),
       kind: vscode.CompletionItemKind.Value,
     },
     {
-      label: SpecialVals.__null.main,
-      detail: SpecialVals.__null.__description.concat(".",SpecialVals.__null.main),
-      docs: SpecialVals.__null.__description.concat("."),
+      label: V.__null.main,
+      detail: V.__null.main,
+      docs: doc(
+        V.__null.__description,
+        `${T.__string.main} ${Id.__string[0]} = ${V.__null.main};`,
+      ),
       kind: vscode.CompletionItemKind.Value,
     },
   ];
