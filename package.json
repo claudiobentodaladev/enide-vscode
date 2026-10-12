@@ -3,7 +3,7 @@
   "displayName": "ENIDE-DEV",
   "publisher": "enide-kit",
   "description": "A VS Code extension for the ENIDE programming language",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "icon": "icons/nd-icon.png",
   "engines": {
     "vscode": "^1.107.0"

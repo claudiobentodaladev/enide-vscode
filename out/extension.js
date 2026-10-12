@@ -32,15 +32,25 @@ var __importStar = (this && this.__importStar) || (function () {
         return result;
     };
 })();
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.activate = activate;
 exports.deactivate = deactivate;
 const vscode = __importStar(require("vscode"));
 const path = __importStar(require("path"));
 const constants_1 = require("./constants");
+const config_1 = __importDefault(require("./core/config"));
 const intellisense_1 = require("./providers/intellisense");
-const unicodeNormalize_1 = require("./providers/enide-grammar/languages/utils/unicodeNormalize");
+const unicodeNormalize_1 = require("./utils/languages/unicodeNormalize");
 let enideTerminal;
+/** Wraps the argument in double quotes only when the shell would split or expand it. */
+function quoteArg(arg) {
+    if (/^[\w@%+=:,./-]+$/.test(arg))
+        return arg;
+    return `"${arg.replace(/(["\\$`])/g, "\\$1")}"`;
+}
 const UTF88_STATE_KEY = "enide.utf88Enabled";
 const UTF88_DEFAULT = false;
 async function setUtf88Context(enabled) {
@@ -79,7 +89,7 @@ async function activate(context) {
                 });
             }
             enideTerminal.show();
-            enideTerminal.sendText(`enide ${relativePath}${(0, unicodeNormalize_1.isUtf8Enabled)() ? "" : " utf-8"}`);
+            enideTerminal.sendText(`${config_1.default.name} ${quoteArg(relativePath)}${(0, unicodeNormalize_1.isUtf8Enabled)() ? "" : ` ${config_1.default.unicode["UTF-8"]}`}`);
         });
     });
     context.subscriptions.push(runCommand);
