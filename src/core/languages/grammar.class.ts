@@ -1,4 +1,4 @@
-import type { LanguageGrammar } from "./";
+import type { LanguageGrammar } from "./index";
 
 import { norm, low } from "../../utils/languages/cases.string";
 import {
@@ -62,6 +62,6 @@ export class Language {
       example: mapExemples(Grammar.example),
     };
 
-    return this.#cache;
+    return this.#cache!;
   }
 }

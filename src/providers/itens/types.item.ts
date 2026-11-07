@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
-import { KwDef } from "../interfaces/keywordDef.interface";
-import { LanguageGrammar } from "../../interfaces";
+import { KwDef } from "../../interfaces/keywordDef.interface";
+import { LanguageGrammar } from "../../interfaces/index";
 import { doc, esc } from "../utils/markdown";
 
 export const TYPES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
