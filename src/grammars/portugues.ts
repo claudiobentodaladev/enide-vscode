@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const portugues = new Language({
   language: "português",
@@ -92,10 +89,7 @@ export const portugues = new Language({
       __hour: DocStr("Hora", "para obter a hora"),
       __minute: DocStr("Minuto", "para obter o minuto"),
       __second: DocStr("Segundo", "para obter o segundo"),
-      __milliseconds: DocStr(
-        "Milissegundos",
-        "para obter os milissegundos",
-      ),
+      __milliseconds: DocStr("Milissegundos", "para obter os milissegundos"),
     },
 
     __array: {
@@ -115,10 +109,7 @@ export const portugues = new Language({
         "Juntar",
         "Junta todos os elementos de um vector numa string, separados pela string separadora especificada, e retorna a string resultante.",
       ),
-      __length: DocStr(
-        "tamanhoVector",
-        "Obtém ou define o tamanho do vector",
-      ),
+      __length: DocStr("tamanhoVector", "Obtém ou define o tamanho do vector"),
     },
 
     __time: {
@@ -200,22 +191,59 @@ export const portugues = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Mensagem",
-      "Valor",
-      "Variável",
-      "Propriedade",
-      "Objeto",
-      "Esperado",
-      "Recebido",
-      "Atribuição Constante",
-      "Parâmetro Duplicado",
-      "Dica",
-      "Token Inválido",
-      "Estouro de Pilha",
-      "Token",
-      "Fim de Entrada Inesperado",
-    ),
+    __labels: errorLabels({
+      message: "Mensagem",
+      value: "Valor",
+      variable: "Variável",
+      property: "Propriedade",
+      object: "Objeto",
+      expected: "Esperado",
+      received: "Recebido",
+      constAssignment: "Atribuição Constante",
+      duplicateParam: "Parâmetro Duplicado",
+      hint: "Dica",
+      invalidToken: "Token Inválido",
+      stackOverflow: "Estouro de Pilha",
+      token: "Token",
+      unexpectedEnd: "Fim de Entrada Inesperado",
+      file: "ficheiro",
+      didYouMean: "querias dizer",
+      includedFrom: "incluído a partir de",
+      size: "tamanho",
+      index: "índice",
+      path: "caminho",
+      available: "disponíveis",
+      element: "elemento",
+      hintMissingEquals: 'falta o "=" entre o nome e o valor',
+      hintMissingSemicolon: 'falta ";" antes desta instrução',
+      hintUnclosedBlock: 'a "{" aberta na linha {line} nunca é fechada com "}"',
+      hintUnclosedBracket:
+        'o "[" aberto na linha {line} nunca é fechado com "]"',
+      hintUnclosedComment:
+        "o comentário aberto na linha {line} nunca é fechado com */",
+      hintUnclosedString:
+        "o texto aberto na linha {line} não tem aspas de fecho",
+      hintModuleNotFound: 'módulo não encontrado; procurado em "{path}"',
+      hintLibraryUnknown: "biblioteca desconhecida; disponíveis: {list}",
+      hintIndexRange: "o vector tem tamanho {size}; índices válidos: {range}",
+      hintIndexEmpty: "o vector está vazio, por isso não tem índices válidos",
+      hintNotArray: "o valor não é um vector",
+      hintNull: "nenhum valor foi fornecido (nulo ou indefinido)",
+      hintNaN: "o número não é válido (NaN)",
+      hintInfinite: "o número é infinito",
+      hintNoInput: "o programa pediu uma entrada mas a entrada terminou",
+      hintInternal:
+        "isto parece um erro interno do Enide, não um erro do seu programa; por favor reporte-o",
+      hintDuplicateProperty:
+        'a propriedade "{name}" está declarada mais de uma vez',
+      hintMissingProperty: 'a propriedade "{name}" não existe',
+      hintArrayMixed: "um vector não pode misturar vectores e valores simples",
+      hintArrayEmpty: "um vector precisa de pelo menos um valor",
+      hintObjectArrayShape:
+        'o elemento {index} não corresponde ao primeiro elemento: verifique a propriedade "{name}"',
+      hintLoopCounter: "o contador do ciclo tem de ser um número",
+      hintErrorsFound: "{count} erros encontrados",
+    }),
     main: errorStr("ERRO", "erro genérico do sistema"),
     __TypeError: errorStr("ERRO_DE_TIPO", "tipo inválido na operação"),
     __InitError: errorStr(

@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const espanol = new Language({
   language: "español",
@@ -98,10 +95,7 @@ export const espanol = new Language({
       __hour: DocStr("Hora", "para obtener la hora"),
       __minute: DocStr("Minuto", "para obtener el minuto"),
       __second: DocStr("Segundo", "para obtener el segundo"),
-      __milliseconds: DocStr(
-        "Milisegundos",
-        "para obtener los milisegundos",
-      ),
+      __milliseconds: DocStr("Milisegundos", "para obtener los milisegundos"),
     },
 
     __array: {
@@ -227,22 +221,62 @@ export const espanol = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Mensaje",
-      "Valor",
-      "Variable",
-      "Propiedad",
-      "Objeto",
-      "Esperado",
-      "Recibido",
-      "Asignación_Constante",
-      "Parámetro_Duplicado",
-      "Sugerencia",
-      "Token_Inválido",
-      "Desbordamiento_Pila",
-      "Token",
-      "Fin_Inesperado",
-    ),
+    __labels: errorLabels({
+      message: "Mensaje",
+      value: "Valor",
+      variable: "Variable",
+      property: "Propiedad",
+      object: "Objeto",
+      expected: "Esperado",
+      received: "Recibido",
+      constAssignment: "Asignación_Constante",
+      duplicateParam: "Parámetro_Duplicado",
+      hint: "Sugerencia",
+      invalidToken: "Token_Inválido",
+      stackOverflow: "Desbordamiento_Pila",
+      token: "Token",
+      unexpectedEnd: "Fin_Inesperado",
+      file: "archivo",
+      didYouMean: "quisiste decir",
+      includedFrom: "incluido desde",
+      size: "tamaño",
+      index: "índice",
+      path: "ruta",
+      available: "disponibles",
+      element: "elemento",
+      hintMissingEquals: 'falta el "=" entre el nombre y el valor',
+      hintMissingSemicolon: 'falta ";" antes de esta instrucción',
+      hintUnclosedBlock:
+        'la "{" abierta en la línea {line} nunca se cierra con "}"',
+      hintUnclosedBracket:
+        'el "[" abierto en la línea {line} nunca se cierra con "]"',
+      hintUnclosedComment:
+        "el comentario abierto en la línea {line} nunca se cierra con */",
+      hintUnclosedString:
+        "al texto abierto en la línea {line} le falta la comilla de cierre",
+      hintModuleNotFound: 'módulo no encontrado; se buscó en "{path}"',
+      hintLibraryUnknown: "biblioteca desconocida; disponibles: {list}",
+      hintIndexRange:
+        "el arreglo tiene tamaño {size}; índices válidos: {range}",
+      hintIndexEmpty:
+        "el arreglo está vacío, por lo que no tiene índices válidos",
+      hintNotArray: "el valor no es un arreglo",
+      hintNull: "no se proporcionó ningún valor (nulo o indefinido)",
+      hintNaN: "el número no es válido (NaN)",
+      hintInfinite: "el número es infinito",
+      hintNoInput: "el programa pidió una entrada pero la entrada terminó",
+      hintInternal:
+        "esto parece un error interno de Enide, no un fallo de tu programa; por favor repórtalo",
+      hintDuplicateProperty:
+        'la propiedad "{name}" está declarada más de una vez',
+      hintMissingProperty: 'la propiedad "{name}" no existe',
+      hintArrayMixed: "un arreglo no puede mezclar arreglos y valores simples",
+      hintArrayEmpty: "un arreglo necesita al menos un valor",
+      hintObjectArrayShape:
+        'el elemento {index} no coincide con el primero: revisa la propiedad "{name}"',
+      hintLoopCounter: "el contador del ciclo debe ser un número",
+      hintErrorsFound: "{count} errores encontrados",
+    }),
     main: errorStr("ERROR", "error genérico del sistema"),
     __TypeError: errorStr("ERROR_TIPO", "tipo inválido en la operación"),
     __InitError: errorStr(

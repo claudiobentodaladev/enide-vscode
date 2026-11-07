@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const afrikaans = new Language({
   language: "afrikaans",
@@ -211,22 +208,62 @@ export const afrikaans = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Boodskap",
-      "Waarde",
-      "Veranderlike",
-      "Eienskap",
-      "Voorwerp",
-      "Verwag",
-      "Ontvang",
-      "Konstante_Toekenning",
-      "Duplikaat_Parameter",
-      "Wenk",
-      "Ongeldige_Token",
-      "Stapel_Oorvloei",
-      "Token",
-      "Onverwagte_Einde_van_Invoer",
-    ),
+    __labels: errorLabels({
+      message: "Boodskap",
+      value: "Waarde",
+      variable: "Veranderlike",
+      property: "Eienskap",
+      object: "Voorwerp",
+      expected: "Verwag",
+      received: "Ontvang",
+      constAssignment: "Konstante_Toekenning",
+      duplicateParam: "Duplikaat_Parameter",
+      hint: "Wenk",
+      invalidToken: "Ongeldige_Token",
+      stackOverflow: "Stapel_Oorvloei",
+      token: "Token",
+      unexpectedEnd: "Onverwagte_Einde_van_Invoer",
+      file: "lêer",
+      didYouMean: "bedoel jy",
+      includedFrom: "ingesluit vanaf",
+      size: "grootte",
+      index: "indeks",
+      path: "pad",
+      available: "beskikbaar",
+      element: "element",
+      hintMissingEquals: 'die "=" tussen die naam en die waarde ontbreek',
+      hintMissingSemicolon: 'daar ontbreek ";" voor hierdie instruksie',
+      hintUnclosedBlock:
+        'die "{" wat op reël {line} oopgemaak is, word nooit met "}" gesluit nie',
+      hintUnclosedBracket:
+        'die "[" wat op reël {line} oopgemaak is, word nooit met "]" gesluit nie',
+      hintUnclosedComment:
+        "die kommentaar wat op reël {line} oopgemaak is, word nooit met */ gesluit nie",
+      hintUnclosedString:
+        "die teks wat op reël {line} oopgemaak is, het nie 'n sluitende aanhalingsteken nie",
+      hintModuleNotFound: 'module nie gevind nie; gesoek in "{path}"',
+      hintLibraryUnknown: "onbekende biblioteek; beskikbaar: {list}",
+      hintIndexRange:
+        "die skikking het grootte {size}; geldige indekse: {range}",
+      hintIndexEmpty:
+        "die skikking is leeg, dus het dit geen geldige indekse nie",
+      hintNotArray: "die waarde is nie 'n skikking nie",
+      hintNull: "geen waarde is verskaf nie (nul of ongedefinieerd)",
+      hintNaN: "die getal is nie geldig nie (NaN)",
+      hintInfinite: "die getal is oneindig",
+      hintNoInput: "die program het invoer gevra, maar die invoer het geëindig",
+      hintInternal:
+        "dit lyk soos 'n interne Enide-fout, nie 'n fout in jou program nie; rapporteer dit asseblief",
+      hintDuplicateProperty:
+        'die eienskap "{name}" word meer as een keer verklaar',
+      hintMissingProperty: 'die eienskap "{name}" bestaan nie',
+      hintArrayMixed: "'n skikking kan nie skikkings en enkelwaardes meng nie",
+      hintArrayEmpty: "'n skikking het ten minste een waarde nodig",
+      hintObjectArrayShape:
+        'element {index} stem nie met die eerste een ooreen nie: kontroleer die eienskap "{name}"',
+      hintLoopCounter: "die lustelling moet 'n getal wees",
+      hintErrorsFound: "{count} foute gevind",
+    }),
     main: errorStr("FOUT", "generiese stelselfout"),
     __TypeError: errorStr("TIPE_FOUT", "ongeldige tipe in operasie"),
     __InitError: errorStr(

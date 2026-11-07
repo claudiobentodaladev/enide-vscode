@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const kriolu = new Language({
   language: "kriolu",
@@ -109,7 +106,7 @@ export const kriolu = new Language({
   types: {
     __number: DocStr("númeru", "pa deklara variável di tipu númeru"),
     __string: DocStr("testu", "pa deklara variável di tipu testu"),
-    __boolean: DocStr("verdadi", "pa deklara variável di tipu berdadi ô falsu"),
+    __boolean: DocStr("lójiku", "pa deklara variável di tipu berdadi ô falsu"),
     __object: DocStr("objetu", "pa deklara un objetu estátiku"),
     __void: DocStr("vaziu", "pa deklara funsón ki ka retorna nada"),
     __array: DocStr("lista", "pa deklara struktura lista"),
@@ -166,31 +163,77 @@ export const kriolu = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Mensajen",
-      "Valor",
-      "Variável",
-      "Propriedade",
-      "Objetu",
-      "Esperadu",
-      "Resebidu",
-      "AtribuisonKonstanti",
-      "ParametruDuplikadu",
-      "Sugestón",
-      "TokenInválidu",
-      "EstouruDiPila",
-      "Token",
-      "FimDiEntradaInesperadu",
+    __labels: errorLabels({
+      message: "Mensagen",
+      value: "Valor",
+      variable: "Variavel",
+      property: "Propriedadi",
+      object: "Objetu",
+      expected: "Spreadu",
+      received: "Resebidu",
+      constAssignment: "Atribuisan Konstanti",
+      duplicateParam: "Parametru Duplikadu",
+      hint: "Dika",
+      invalidToken: "Token Invalidu",
+      stackOverflow: "Staki Txeu",
+      token: "Token",
+      unexpectedEnd: "Fin di Entrada Sem Spera",
+      file: "fixeru",
+      didYouMean: "bu keria fla",
+      includedFrom: "inkluidu a partir di",
+      size: "tamanhu",
+      index: "indisi",
+      path: "kaminhu",
+      available: "disponivel",
+      element: "elementu",
+      hintMissingEquals: 'farta "=" entri nomi ti valor',
+      hintMissingSemicolon: 'farta ";" antis di es instrusan',
+      hintUnclosedBlock: '"{" abertu na linha {line} nunka ka fitxadu ku "}"',
+      hintUnclosedBracket: '"[" abertu na linha {line} nunka ka fitxadu ku "]"',
+      hintUnclosedComment:
+        "komentariu abertu na linha {line} nunka ka fitxadu ku */",
+      hintUnclosedString: "testu abertu na linha {line} ka ten aspas di fitxa",
+      hintModuleNotFound: 'modulu ka enkontradu; buSkadu na "{path}"',
+      hintLibraryUnknown: "biblioteka diskonhesidu; disponivel: {list}",
+      hintIndexRange: "vetor ten tamanhu {size}; indisi validu: {range}",
+      hintIndexEmpty: "vetor sta vaziu, pur iso el ka ten indisi validu",
+      hintNotArray: "valor ka li vetor",
+      hintNull: "ningun valor ka foi fornesidu (nulu ou indifinidu)",
+      hintNaN: "numero ka validu (NaN)",
+      hintInfinite: "numero li e infinitu",
+      hintNoInput: "programa pidi un entrada mas entrada kabisâ",
+      hintInternal:
+        "es ta parse un eru internal di Enide, ka un eru di bu programa; pur favor reporta-l",
+      hintDuplicateProperty: 'propriedadi "{name}" sta deklaradu mas di un bes',
+      hintMissingProperty: 'propriedadi "{name}" ka ta izistí',
+      hintArrayMixed: "un vetor ka podi mistura vetores ti valores simples",
+      hintArrayEmpty: "un vetor ta prisiza di pelumenus un valor",
+      hintObjectArrayShape:
+        'elementu {index} ka ta korespondi ku primeru elementu: verifika propriedadi "{name}"',
+      hintLoopCounter: "kontador di siklu ten ki ser un numero",
+      hintErrorsFound: "{count} erus enkontradu",
+    }),
+    main: errorStr("ERU", "eru jeneriku di sistema"),
+    __TypeError: errorStr("ERU_DI_TIPU", "tipu invalidu na operasan"),
+    __InitError: errorStr(
+      "ERU_DI_INISIALISASAN",
+      "variavel ka foi inisialisadu",
     ),
-    main: errorStr("ERU", "Eru di sistema"),
-    __TypeError: errorStr("ERUTIPU", "Tipu inválidu"),
-    __InitError: errorStr("ERUINISIALIZASÓN", "Variável ka foi inisializadu"),
-    __ReferenceError: errorStr("ERUREFERÉNSIA", "Variável ka izisti"),
-    __SyntaxError: errorStr("ERUSINTAXI", "Kódigo inválidu"),
-    __RangeError: errorStr("ERULIMITI", "Valor fora di limiti"),
-    __URIError: errorStr("ERUURI", "URI inválidu"),
-    __EvalError: errorStr("ERUEVAL", "Eru di avaliasón"),
-    __UNKNOWN_ERROR: errorStr("ERUDISKONHESIDU", "Eru diskonhesidu"),
+    __ReferenceError: errorStr(
+      "ERU_DI_REFERENSIA",
+      "variavel, funsan ou biblioteka ka ta izistí na eskopo",
+    ),
+    __SyntaxError: errorStr("ERU_DI_SINTAXI", "kodigu invalidu"),
+    __RangeError: errorStr(
+      "ERU_DI_LIMITI",
+      "valor fora di intervalu permitidu",
+    ),
+    __URIError: errorStr("ERU_DI_URI", "URI mal formadu ou invalidu"),
+    __EvalError: errorStr("ERU_DI_EVAL", "eru relasionadu ku eval"),
+    __UNKNOWN_ERROR: errorStr(
+      "ERU_DISKONHESIDU",
+      "eru kompletamenti diskonhesidu",
+    ),
   },
 
   example: {

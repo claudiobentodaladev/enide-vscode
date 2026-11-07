@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const italiano = new Language({
   language: "italiano",
@@ -100,10 +97,7 @@ export const italiano = new Language({
       __hour: DocStr("Ora", "per ottenere l'ora"),
       __minute: DocStr("Minuto", "per ottenere il minuto"),
       __second: DocStr("Secondo", "per ottenere il secondo"),
-      __milliseconds: DocStr(
-        "Millisecondi",
-        "per ottenere i millisecondi",
-      ),
+      __milliseconds: DocStr("Millisecondi", "per ottenere i millisecondi"),
     },
 
     __array: {
@@ -220,22 +214,60 @@ export const italiano = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Messaggio",
-      "Valore",
-      "Variabile",
-      "Proprietà",
-      "Oggetto",
-      "Atteso",
-      "Ricevuto",
-      "AssegnazioneCostante",
-      "ParametroDuplicato",
-      "Suggerimento",
-      "TokenNonValido",
-      "StackOverflow",
-      "Token",
-      "FineInputInaspettata",
-    ),
+    __labels: errorLabels({
+      message: "Messaggio",
+      value: "Valore",
+      variable: "Variabile",
+      property: "Proprietà",
+      object: "Oggetto",
+      expected: "Atteso",
+      received: "Ricevuto",
+      constAssignment: "AssegnazioneCostante",
+      duplicateParam: "ParametroDuplicato",
+      hint: "Suggerimento",
+      invalidToken: "TokenNonValido",
+      stackOverflow: "StackOverflow",
+      token: "Token",
+      unexpectedEnd: "FineInputInaspettata",
+      file: "file",
+      didYouMean: "intendevi",
+      includedFrom: "incluso da",
+      size: "dimensione",
+      index: "indice",
+      path: "percorso",
+      available: "disponibili",
+      element: "elemento",
+      hintMissingEquals: 'manca il "=" tra il nome e il valore',
+      hintMissingSemicolon: 'manca ";" prima di questa istruzione',
+      hintUnclosedBlock:
+        'la "{" aperta alla riga {line} non viene mai chiusa con "}"',
+      hintUnclosedBracket:
+        'la "[" aperta alla riga {line} non viene mai chiusa con "]"',
+      hintUnclosedComment:
+        "il commento aperto alla riga {line} non viene mai chiuso con */",
+      hintUnclosedString:
+        "al testo aperto alla riga {line} manca la virgoletta di chiusura",
+      hintModuleNotFound: 'modulo non trovato; cercato in "{path}"',
+      hintLibraryUnknown: "libreria sconosciuta; disponibili: {list}",
+      hintIndexRange: "l'array ha dimensione {size}; indici validi: {range}",
+      hintIndexEmpty: "l'array è vuoto, quindi non ha indici validi",
+      hintNotArray: "il valore non è un array",
+      hintNull: "nessun valore è stato fornito (nullo o indefinito)",
+      hintNaN: "il numero non è valido (NaN)",
+      hintInfinite: "il numero è infinito",
+      hintNoInput: "il programma ha richiesto un input ma l'input è terminato",
+      hintInternal:
+        "sembra un errore interno di Enide, non un errore del tuo programma; segnalalo per favore",
+      hintDuplicateProperty:
+        'la proprietà "{name}" è dichiarata più di una volta',
+      hintMissingProperty: 'la proprietà "{name}" non esiste',
+      hintArrayMixed: "un array non può mescolare array e valori singoli",
+      hintArrayEmpty: "un array richiede almeno un valore",
+      hintObjectArrayShape:
+        'l\'elemento {index} non corrisponde al primo: controlla la proprietà "{name}"',
+      hintLoopCounter: "il contatore del ciclo deve essere un numero",
+      hintErrorsFound: "{count} errori trovati",
+    }),
     main: errorStr("ERRORE", "errore generico del sistema"),
     __TypeError: errorStr("ERRORETIPO", "tipo non valido nell'operazione"),
     __InitError: errorStr(

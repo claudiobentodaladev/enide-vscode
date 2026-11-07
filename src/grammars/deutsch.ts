@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const deutsch = new Language({
   language: "deutsch",
@@ -126,10 +123,7 @@ export const deutsch = new Language({
     },
 
     __array: {
-      main: DocStr(
-        "array",
-        "um auf Array-Funktionen zuzugreifen",
-      ),
+      main: DocStr("array", "um auf Array-Funktionen zuzugreifen"),
       __addStart: DocStr(
         "AmAnfangHinzufügen",
         "Fügt neue Elemente am Anfang eines Arrays ein und gibt die neue Länge des Arrays zurück.",
@@ -260,22 +254,62 @@ export const deutsch = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Nachricht",
-      "Wert",
-      "Variable",
-      "Eigenschaft",
-      "Objekt",
-      "Erwartet",
-      "Erhalten",
-      "Konstante_Zuweisung",
-      "Doppelter_Parameter",
-      "Hinweis",
-      "Ungültiges_Token",
-      "Stapelüberlauf",
-      "Token",
-      "Unerwartetes_Ende",
-    ),
+    __labels: errorLabels({
+      message: "Nachricht",
+      value: "Wert",
+      variable: "Variable",
+      property: "Eigenschaft",
+      object: "Objekt",
+      expected: "Erwartet",
+      received: "Erhalten",
+      constAssignment: "Konstante_Zuweisung",
+      duplicateParam: "Doppelter_Parameter",
+      hint: "Hinweis",
+      invalidToken: "Ungültiges_Token",
+      stackOverflow: "Stapelüberlauf",
+      token: "Token",
+      unexpectedEnd: "Unerwartetes_Ende",
+      file: "datei",
+      didYouMean: "meinten sie",
+      includedFrom: "eingebunden von",
+      size: "größe",
+      index: "index",
+      path: "pfad",
+      available: "verfügbar",
+      element: "element",
+      hintMissingEquals: 'das "=" zwischen Name und Wert fehlt',
+      hintMissingSemicolon: 'vor dieser Anweisung fehlt ";"',
+      hintUnclosedBlock:
+        'die in Zeile {line} geöffnete "{" wird nie mit "}" geschlossen',
+      hintUnclosedBracket:
+        'die in Zeile {line} geöffnete "[" wird nie mit "]" geschlossen',
+      hintUnclosedComment:
+        "der in Zeile {line} geöffnete Kommentar wird nie mit */ geschlossen",
+      hintUnclosedString:
+        "dem in Zeile {line} geöffneten Text fehlt das schließende Anführungszeichen",
+      hintModuleNotFound: 'Modul nicht gefunden; gesucht in "{path}"',
+      hintLibraryUnknown: "unbekannte Bibliothek; verfügbar: {list}",
+      hintIndexRange:
+        "das Array hat die Größe {size}; gültige Indizes: {range}",
+      hintIndexEmpty: "das Array ist leer und hat daher keinen gültigen Index",
+      hintNotArray: "der Wert ist kein Array",
+      hintNull: "es wurde kein Wert angegeben (null oder undefiniert)",
+      hintNaN: "die Zahl ist ungültig (NaN)",
+      hintInfinite: "die Zahl ist unendlich",
+      hintNoInput:
+        "das Programm erwartete eine Eingabe, aber die Eingabe ist zu Ende",
+      hintInternal:
+        "das sieht nach einem internen Enide-Fehler aus, nicht nach einem Fehler in Ihrem Programm; bitte melden Sie ihn",
+      hintDuplicateProperty:
+        'die Eigenschaft "{name}" wird mehrfach deklariert',
+      hintMissingProperty: 'die Eigenschaft "{name}" existiert nicht',
+      hintArrayMixed: "ein Array darf Arrays und einzelne Werte nicht mischen",
+      hintArrayEmpty: "ein Array braucht mindestens einen Wert",
+      hintObjectArrayShape:
+        'Element {index} passt nicht zum ersten Element: prüfen Sie die Eigenschaft "{name}"',
+      hintLoopCounter: "der Schleifenzähler muss eine Zahl sein",
+      hintErrorsFound: "{count} Fehler gefunden",
+    }),
     main: errorStr("FEHLER", "allgemeiner Systemfehler"),
     __TypeError: errorStr("TYP_FEHLER", "ungültiger Typ in der Operation"),
     __InitError: errorStr(

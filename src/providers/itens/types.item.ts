@@ -60,6 +60,18 @@ export const TYPES = (Grammar: LanguageGrammar | undefined): KwDef[] => {
       snippet: `\${1|${[T.__string.main, T.__number.main, T.__boolean.main].map(esc).join(",")}|} \${2:${esc(Id.__array[0])}} = [\${3}];`,
     },
     {
+      label: `${T.__object.main}[]`,
+      detail: `${T.__object.main} ${Id.__object[0]} = [ { ... }, { ... } ]`,
+      docs: doc(
+        T.__object.__description,
+        `${T.__object.main} ${Id.__object[0]} = [\n    { ${T.__string.main} ${Id.__string[0]} = "Picasso"; ${T.__number.main} ${Id.__number[0]} = 91; },\n    { ${T.__string.main} ${Id.__string[0]} = "Dali"; ${T.__number.main} ${Id.__number[0]} = 84; }\n];`,
+        "Array of objects: every element needs the same properties as the first one.",
+      ),
+      kind: vscode.CompletionItemKind.Snippet,
+      filterText: T.__object.main,
+      snippet: `${esc(T.__object.main)} \${1:${esc(Id.__object[0])}} = [\n\t{\n\t\t${esc(T.__string.main)} ${esc(Id.__string[0])} = \${2:"value"};\n\t\t${esc(T.__number.main)} ${esc(Id.__number[0])} = \${3:0};\n\t},\n\t{\n\t\t${esc(T.__string.main)} ${esc(Id.__string[0])} = \${4:"value"};\n\t\t${esc(T.__number.main)} ${esc(Id.__number[0])} = \${5:0};\n\t}\n];`,
+    },
+    {
       label: T.__void.main,
       detail: `${T.__void.main} ${Id.__function[0]}(...)`,
       docs: doc(

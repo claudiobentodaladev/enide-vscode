@@ -47,6 +47,13 @@ export function resolveLanguageKey(language: string): string | null {
   return getNativeNameIndex().get(key) ?? null;
 }
 
+/** Grammar as written, without accent folding (diagnostic hints). */
+export function RawGrammar(language: string): LanguageGrammar | null {
+  const key = resolveLanguageKey(language);
+
+  return key ? modules[key].raw() : null;
+}
+
 export function Grammer(language: string): LanguageGrammar | null {
   const key = resolveLanguageKey(language);
 

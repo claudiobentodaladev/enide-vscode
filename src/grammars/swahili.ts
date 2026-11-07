@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const swahili = new Language({
   language: "swahili",
@@ -191,22 +188,59 @@ export const swahili = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Ujumbe",
-      "Thamani",
-      "Kigezo",
-      "Sifa",
-      "Kitu",
-      "Inatarajiwa",
-      "Ilipokelewa",
-      "UgawajiWaKudumu",
-      "ParametaRudia",
-      "Kidokezo",
-      "TokeniBatili",
-      "MfumoUmejaa",
-      "Tokeni",
-      "MwishoWaIngizoUsiotarajiwa",
-    ),
+    __labels: errorLabels({
+      message: "Ujumbe",
+      value: "Thamani",
+      variable: "Kigezo",
+      property: "Sifa",
+      object: "Kitu",
+      expected: "Inatarajiwa",
+      received: "Ilipokelewa",
+      constAssignment: "UgawajiWaKudumu",
+      duplicateParam: "ParametaRudia",
+      hint: "Kidokezo",
+      invalidToken: "TokeniBatili",
+      stackOverflow: "MfumoUmejaa",
+      token: "Tokeni",
+      unexpectedEnd: "MwishoWaIngizoUsiotarajiwa",
+      file: "faili",
+      didYouMean: "ulimaanisha",
+      includedFrom: "imejumuishwa kutoka",
+      size: "ukubwa",
+      index: "kielezo",
+      path: "njia",
+      available: "zilizopo",
+      element: "kipengele",
+      hintMissingEquals: 'alama ya "=" inakosekana kati ya jina na thamani',
+      hintMissingSemicolon: 'alama ya ";" inakosekana kabla ya amri hii',
+      hintUnclosedBlock:
+        '"{" iliyofunguliwa mstari {line} haijafungwa kamwe kwa "}"',
+      hintUnclosedBracket:
+        '"[" iliyofunguliwa mstari {line} haijafungwa kamwe kwa "]"',
+      hintUnclosedComment:
+        "maoni yaliyofunguliwa mstari {line} hayajafungwa kamwe kwa */",
+      hintUnclosedString:
+        "maandishi yaliyofunguliwa mstari {line} hayana alama ya kufunga nukuu",
+      hintModuleNotFound: 'moduli haikupatikana; ilitafutwa katika "{path}"',
+      hintLibraryUnknown: "maktaba haijulikani; zilizopo: {list}",
+      hintIndexRange: "safu ina ukubwa {size}; viashiria halali: {range}",
+      hintIndexEmpty: "safu ni tupu, kwa hivyo haina kielezo halali",
+      hintNotArray: "thamani si safu",
+      hintNull: "hakuna thamani iliyotolewa (null au haijafafanuliwa)",
+      hintNaN: "nambari si halali (NaN)",
+      hintInfinite: "nambari haina kikomo",
+      hintNoInput: "programu iliomba ingizo lakini ingizo limeisha",
+      hintInternal:
+        "hii inaonekana kuwa hitilafu ya ndani ya Enide, si kosa la programu yako; tafadhali iripoti",
+      hintDuplicateProperty: 'sifa "{name}" imetangazwa zaidi ya mara moja',
+      hintMissingProperty: 'sifa "{name}" haipo',
+      hintArrayMixed: "safu haiwezi kuchanganya safu na thamani moja",
+      hintArrayEmpty: "safu inahitaji angalau thamani moja",
+      hintObjectArrayShape:
+        'kipengele {index} hakilingani na cha kwanza: angalia sifa "{name}"',
+      hintLoopCounter: "kihesabu cha mzunguko lazima kiwe nambari",
+      hintErrorsFound: "makosa {count} yamepatikana",
+    }),
     main: errorStr("KOSA", "kosa la jumla la mfumo"),
     __TypeError: errorStr("KOSALAAINA", "aina si sahihi katika operesheni"),
     __InitError: errorStr("KOSALAKUANZISHA", "kigezo hakikuanzishwa"),

@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const english = new Language({
   language: "english",
@@ -82,9 +79,15 @@ export const english = new Language({
 
     __array: {
       main: DocStr("array", "to access array manipulation functions"),
-      __addStart: DocStr("AddStart", "Inserts new elements at the start of an array, and returns the new length of the array."),
+      __addStart: DocStr(
+        "AddStart",
+        "Inserts new elements at the start of an array, and returns the new length of the array.",
+      ),
       __addEnd: DocStr("AddEnd", "Appends new elements to the end of an array"),
-      __join: DocStr("Join", "Joins all the elements of an array into a string, separated by the specified separator string, and returns the resulting string."),
+      __join: DocStr(
+        "Join",
+        "Joins all the elements of an array into a string, separated by the specified separator string, and returns the resulting string.",
+      ),
       __length: DocStr("arrayLength", "Gets or sets the length of the array"),
     },
     __time: {
@@ -92,8 +95,14 @@ export const english = new Language({
         "time",
         "to access time functions to schedule the execution of code",
       ),
-      __timeOut: DocStr("TimeOut", "run a function once after a specific delay in milliseconds"),
-      __timeInterval: DocStr("TimeInterval", "run a function repeatedly at fixed time intervals in milliseconds"),
+      __timeOut: DocStr(
+        "TimeOut",
+        "run a function once after a specific delay in milliseconds",
+      ),
+      __timeInterval: DocStr(
+        "TimeInterval",
+        "run a function repeatedly at fixed time intervals in milliseconds",
+      ),
     },
   },
 
@@ -169,22 +178,57 @@ export const english = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Message",
-      "Value",
-      "Variable",
-      "Property",
-      "Object",
-      "Expected",
-      "Received",
-      "Const Assignment",
-      "Duplicate Parameter",
-      "Hint",
-      "Invalid Token",
-      "Stack Overflow",
-      "Token",
-      "Unexpected End of Input",
-    ),
+    __labels: errorLabels({
+      message: "Message",
+      value: "Value",
+      variable: "Variable",
+      property: "Property",
+      object: "Object",
+      expected: "Expected",
+      received: "Received",
+      constAssignment: "Constant Assignment",
+      duplicateParam: "Duplicate Parameter",
+      hint: "Hint",
+      invalidToken: "Invalid Token",
+      stackOverflow: "Stack Overflow",
+      token: "Token",
+      unexpectedEnd: "Unexpected End of Input",
+      file: "file",
+      didYouMean: "did you mean",
+      includedFrom: "included from",
+      size: "size",
+      index: "index",
+      path: "path",
+      available: "available",
+      element: "element",
+      hintMissingEquals: 'missing "=" between name and value',
+      hintMissingSemicolon: 'missing ";" before this instruction',
+      hintUnclosedBlock: '"{" opened on line {line} is never closed with "}"',
+      hintUnclosedBracket: '"[" opened on line {line} is never closed with "]"',
+      hintUnclosedComment:
+        "comment opened on line {line} is never closed with */",
+      hintUnclosedString:
+        "string opened on line {line} is missing a closing quote",
+      hintModuleNotFound: 'module not found; searched in "{path}"',
+      hintLibraryUnknown: "unknown library; available: {list}",
+      hintIndexRange: "array has size {size}; valid indices: {range}",
+      hintIndexEmpty: "array is empty, so it has no valid indices",
+      hintNotArray: "value is not an array",
+      hintNull: "no value was provided (null or undefined)",
+      hintNaN: "number is not valid (NaN)",
+      hintInfinite: "number is infinite",
+      hintNoInput: "program requested input but input ended",
+      hintInternal:
+        "this looks like an internal Enide error, not an error in your program; please report it",
+      hintDuplicateProperty: 'property "{name}" is declared more than once',
+      hintMissingProperty: 'property "{name}" does not exist',
+      hintArrayMixed: "an array cannot mix arrays and simple values",
+      hintArrayEmpty: "an array needs at least one value",
+      hintObjectArrayShape:
+        'element {index} does not match the first element: check property "{name}"',
+      hintLoopCounter: "loop counter must be a number",
+      hintErrorsFound: "{count} errors found",
+    }),
     main: errorStr("ERROR", "generic system error"),
     __TypeError: errorStr("TYPE_ERROR", "invalid type in operation"),
     __InitError: errorStr("INIT_ERROR", "variable has not been initialized"),

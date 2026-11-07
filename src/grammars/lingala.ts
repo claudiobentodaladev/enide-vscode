@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const lingala = new Language({
   language: "lingala",
@@ -105,9 +102,18 @@ export const lingala = new Language({
 
     __array: {
       main: DocStr("molongo", "mpo na kokota na misala ya kobongola molongo"),
-      __addStart: DocStr("BakisilEbandeli", "Ekotisaka biloko ya sika na ebandeli ya molongo, mpe ezongisaka bolayi ya sika ya molongo."),
-      __addEnd: DocStr("BakisilSuka", "Ebakisaka biloko ya sika na suka ya molongo"),
-      __join: DocStr("Sangisa", "Esangisaka biloko nyonso ya molongo na kati ya maloba moko, ekabwani na maloba ya kopesa ndelo, mpe ezongisaka maloba yango."),
+      __addStart: DocStr(
+        "BakisilEbandeli",
+        "Ekotisaka biloko ya sika na ebandeli ya molongo, mpe ezongisaka bolayi ya sika ya molongo.",
+      ),
+      __addEnd: DocStr(
+        "BakisilSuka",
+        "Ebakisaka biloko ya sika na suka ya molongo",
+      ),
+      __join: DocStr(
+        "Sangisa",
+        "Esangisaka biloko nyonso ya molongo na kati ya maloba moko, ekabwani na maloba ya kopesa ndelo, mpe ezongisaka maloba yango.",
+      ),
       __length: DocStr("bolayiMolongo", "Ezwaka to etyaka bolayi ya molongo"),
     },
 
@@ -116,8 +122,14 @@ export const lingala = new Language({
         "ntango",
         "mpo na kokota na misala ya ntango mpo na kobongisa kokende ya kódigo",
       ),
-      __timeOut: DocStr("NtangoEskeli", "ekatisaka mosala mbala moko nsima ya kowela mwa ntango na milisekonde"),
-      __timeInterval: DocStr("NtangoEtengami", "ekatisaka mosala mbala na mbala na ntango etengami na milisekonde"),
+      __timeOut: DocStr(
+        "NtangoEskeli",
+        "ekatisaka mosala mbala moko nsima ya kowela mwa ntango na milisekonde",
+      ),
+      __timeInterval: DocStr(
+        "NtangoEtengami",
+        "ekatisaka mosala mbala na mbala na ntango etengami na milisekonde",
+      ),
     },
   },
 
@@ -185,44 +197,80 @@ export const lingala = new Language({
       ),
     },
   },
-
   errors: {
-    __labels: errorLabel(
-      "Sango",
-      "Motango",
-      "Variable",
-      "Likambo",
-      "Eloko",
-      "OyoEzelami",
-      "OyoEzwami",
-      "KobongolaKonstante",
-      "ParametreYaMbalaMibale",
-      "Toli",
-      "ElemboYaMabe",
-      "PileEtondi",
-      "Elembo",
-      "SukaYaMakomiEzoramiTe",
-    ),
-    main: errorStr("LIBUNGA", "libunga ya nse ya systeme"),
-    __TypeError: errorStr("LIBUNGALOBOKO", "lolenge ya motango ezali mabe"),
-    __InitError: errorStr(
-      "LIBUNGAYAMBALAYAMBO",
-      "variable ebandisami naino te",
-    ),
+    __labels: errorLabels({
+      message: "Nsango",
+      value: "Motuya",
+      variable: "Variable",
+      property: "Eteni",
+      object: "Eloko",
+      expected: "Ezelamaki",
+      received: "Ezwamaki",
+      constAssignment: "Bokangi ya Constant",
+      duplicateParam: "Parametre ezongisami",
+      hint: "Toli",
+      invalidToken: "Token ya mabe",
+      stackOverflow: "Stack efuluki",
+      token: "Token",
+      unexpectedEnd: "Nsuka oyo ezelamaki te",
+      file: "fisye",
+      didYouMean: "ozalaki kolinga koloba",
+      includedFrom: "etiami na",
+      size: "bunene",
+      index: "index",
+      path: "nzela",
+      available: "ezali",
+      element: "eloko",
+      hintMissingEquals: 'ezangi "=" na kati ya nkoma mpe motuya',
+      hintMissingSemicolon: 'ezangi ";" liboso ya malako oyo',
+      hintUnclosedBlock: '"{" efungwamaki na molongo {line} ekangami te na "}"',
+      hintUnclosedBracket:
+        '"[" efungwamaki na molongo {line} ekangami te na "]"',
+      hintUnclosedComment:
+        "ndimbola efungwamaki na molongo {line} ekangami te na */",
+      hintUnclosedString:
+        "maloba mafungwamaki na molongo {line} mazangi elembo ya bokanga",
+      hintModuleNotFound: 'module ezwamaki te; emonanaki na "{path}"',
+      hintLibraryUnknown: "librairie eyebani te; ezali: {list}",
+      hintIndexRange:
+        "tableau ezali na bunene {size}; index ya malamu: {range}",
+      hintIndexEmpty:
+        "tableau ezali mpamba, yango wana ezali na index ya malamu te",
+      hintNotArray: "motuya ezali tableau te",
+      hintNull: "motuya moko episamaki te (null to undefined)",
+      hintNaN: "motuya ezali malamu te (NaN)",
+      hintInfinite: "motuya ezali na nsuka te",
+      hintNoInput: "programme elukaki eloko kasi esukaki",
+      hintInternal:
+        "oyo emonanaki lokola libunga ya kati ya Enide, ezali libunga ya programme na yo te; sopola yango",
+      hintDuplicateProperty: 'eteni "{name}" ekomami mbala koleka moko',
+      hintMissingProperty: 'eteni "{name}" ezali te',
+      hintArrayMixed: "tableau ekoki kosangisa tableau mpe biteni ya pete te",
+      hintArrayEmpty: "tableau ezali na mposa ya motuya moko ata moko",
+      hintObjectArrayShape:
+        'eloko {index} ekokani na eloko ya liboso te: tala eteni "{name}"',
+      hintLoopCounter: "motangi ya loop esengeli ezala motuya",
+      hintErrorsFound: "{count} mabunga mazwamaki",
+    }),
+    main: errorStr("LIBUNGA", "libunga ya systeme"),
+    __TypeError: errorStr("LIBUNGA YA LOLENGE", "lolenge ya mabe na mosala"),
+    __InitError: errorStr("LIBUNGA YA EBANDE", "variable ebandisamaki te"),
     __ReferenceError: errorStr(
-      "LIBUNGATÁNDO",
-      "variable, mosala to biblioteka ezali te na tando oyo",
+      "LIBUNGA YA REFERENCE",
+      "variable, mosala to librairie ezali te na esika oyo",
     ),
-    __SyntaxError: errorStr("LIBUNGAMAKOMI", "makomi ya kódigo ezali mabe"),
-    __RangeError: errorStr("LIBUNGANTAKA", "motango eleki ndelo oyo epesami"),
-    __URIError: errorStr("LIBUNGAURI", "URI ezali mabe"),
-    __EvalError: errorStr("LIBUNGAEVAL", "libunga na mosala ya eval"),
+    __SyntaxError: errorStr("LIBUNGA YA SYNTAX", "code ya mabe"),
+    __RangeError: errorStr(
+      "LIBUNGA YA RANGE",
+      "motuya ezali na libanda ya nzela epesami",
+    ),
+    __URIError: errorStr("LIBUNGA YA URI", "URI ebebi to ezali ya mabe"),
+    __EvalError: errorStr("LIBUNGA YA EVAL", "libunga etali eval"),
     __UNKNOWN_ERROR: errorStr(
-      "LIBUNGAEYEBANITE",
-      "libunga oyo eyebani soki moke te",
+      "LIBUNGA EYEBANI TE",
+      "libunga eyebani te ata moke",
     ),
   },
-
   example: {
     __array: [
       "bilei",

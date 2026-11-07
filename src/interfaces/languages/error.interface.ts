@@ -3,7 +3,45 @@ export interface ErrorStructure {
   message: string;
 }
 
-export interface ErrorLabels {
+/** Optional texts added in CLI 1.11: words used by messages and hints. */
+export type ErrorExtraLabels = Partial<
+  Record<
+    | "file"
+    | "includedFrom"
+    | "didYouMean"
+    | "size"
+    | "index"
+    | "path"
+    | "available"
+    | "element"
+    | "hintMissingEquals"
+    | "hintMissingSemicolon"
+    | "hintUnclosedBlock"
+    | "hintUnclosedBracket"
+    | "hintUnclosedComment"
+    | "hintUnclosedString"
+    | "hintModuleNotFound"
+    | "hintLibraryUnknown"
+    | "hintIndexRange"
+    | "hintIndexEmpty"
+    | "hintNotArray"
+    | "hintNull"
+    | "hintNaN"
+    | "hintInfinite"
+    | "hintNoInput"
+    | "hintInternal"
+    | "hintDuplicateProperty"
+    | "hintMissingProperty"
+    | "hintArrayMixed"
+    | "hintArrayEmpty"
+    | "hintObjectArrayShape"
+    | "hintLoopCounter"
+    | "hintErrorsFound",
+    string
+  >
+>;
+
+export interface ErrorLabels extends ErrorExtraLabels {
   message: string;
   value: string;
   variable: string;

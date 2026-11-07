@@ -4,6 +4,7 @@ import { ENIDE_LANGUAGE_ID } from "../constants/index";
 import { EnideSignatureHelpProvider } from "./utils/EnideSignatureHelpProvider";
 import { EnideCompletionProvider } from "./utils/EnideCompletionProvider";
 import { EnideHoverProvider } from "./utils/EnideHoverProvider";
+import { registerDiagnostics, DiagnosticsController } from "./EnideDiagnostics";
 import { GrammarResolver } from "./grammarResolver";
 import { LanguageGrammar } from "../interfaces";
 import { Grammer, resetLanguages } from "../core/languages";
@@ -16,10 +17,12 @@ interface CacheEntry {
 
 const grammarCache = new Map<string, CacheEntry>();
 
-/** Call after the accent toggle changes: grammars are re-built with the new setting. */
+let diagnostics: DiagnosticsController | undefined;
+
 export function clearGrammarCache(): void {
   grammarCache.clear();
   resetLanguages();
+  diagnostics?.refreshAll();
 }
 
 function createGrammarResolver(
@@ -49,6 +52,8 @@ export async function registerIntelliSense(
   context: vscode.ExtensionContext,
 ): Promise<void> {
   const resolver = createGrammarResolver(context);
+
+  diagnostics = registerDiagnostics(context, resolver, ENIDE_LANGUAGE_ID);
 
   const selector: vscode.DocumentSelector = [
     { scheme: "file", language: ENIDE_LANGUAGE_ID },

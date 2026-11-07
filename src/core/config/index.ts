@@ -1,5 +1,5 @@
 export const config = {
-  version: "1.10.0",
+  version: "1.11.0",
   name: "enide",
   unicode: {
     "UTF-8": "utf-8",
@@ -17,6 +17,7 @@ export const config = {
     variable: "variable",
     array: "array",
     object: "object",
+    objectArray: "objectArray",
     attribute: "attribute",
   },
   methods: {

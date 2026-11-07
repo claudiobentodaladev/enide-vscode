@@ -24,6 +24,14 @@ export class Language {
     this.#grammar = grammar;
   }
 
+  /**
+   * The grammar exactly as written (no accent/case folding). Used for text
+   * that is shown as a sentence, such as diagnostic hints.
+   */
+  raw(): LanguageGrammar {
+    return this.#grammar;
+  }
+
   /** Editor only: forget the cached result (accent toggle changed). */
   reset(): void {
     this.#cache = null;

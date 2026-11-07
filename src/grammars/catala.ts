@@ -1,9 +1,6 @@
 import { Language } from "../core/languages/grammar.class";
-import {
-  DocStr,
-  errorStr,
-  errorLabel,
-} from "../utils/languages/stucture.grammar";
+import { DocStr, errorStr } from "../utils/languages/stucture.grammar";
+import { errorLabels } from "../utils/languages/errorLabels";
 
 export const catala = new Language({
   language: "català",
@@ -95,10 +92,7 @@ export const catala = new Language({
       __hour: DocStr("Hora", "per obtenir l'hora"),
       __minute: DocStr("Minut", "per obtenir el minut"),
       __second: DocStr("Segon", "per obtenir el segon"),
-      __milliseconds: DocStr(
-        "Milisegons",
-        "per obtenir els mil·lisegons",
-      ),
+      __milliseconds: DocStr("Milisegons", "per obtenir els mil·lisegons"),
     },
 
     __array: {
@@ -221,22 +215,60 @@ export const catala = new Language({
   },
 
   errors: {
-    __labels: errorLabel(
-      "Missatge",
-      "Valor",
-      "Variable",
-      "Propietat",
-      "Objecte",
-      "Esperat",
-      "Rebut",
-      "Assignació_Constant",
-      "Paràmetre_Duplicat",
-      "Suggeriment",
-      "Token_Invàlid",
-      "Desbordament_Pila",
-      "Token",
-      "Fi_Inesperat",
-    ),
+    __labels: errorLabels({
+      message: "Missatge",
+      value: "Valor",
+      variable: "Variable",
+      property: "Propietat",
+      object: "Objecte",
+      expected: "Esperat",
+      received: "Rebut",
+      constAssignment: "Assignació_Constant",
+      duplicateParam: "Paràmetre_Duplicat",
+      hint: "Suggeriment",
+      invalidToken: "Token_Invàlid",
+      stackOverflow: "Desbordament_Pila",
+      token: "Token",
+      unexpectedEnd: "Fi_Inesperat",
+      file: "fitxer",
+      didYouMean: "volies dir",
+      includedFrom: "inclòs des de",
+      size: "mida",
+      index: "índex",
+      path: "camí",
+      available: "disponibles",
+      element: "element",
+      hintMissingEquals: 'falta el "=" entre el nom i el valor',
+      hintMissingSemicolon: 'falta ";" abans d\'aquesta instrucció',
+      hintUnclosedBlock:
+        'la "{" oberta a la línia {line} no es tanca mai amb "}"',
+      hintUnclosedBracket:
+        'el "[" obert a la línia {line} no es tanca mai amb "]"',
+      hintUnclosedComment:
+        "el comentari obert a la línia {line} no es tanca mai amb */",
+      hintUnclosedString:
+        "al text obert a la línia {line} li falta la cometa de tancament",
+      hintModuleNotFound: 'mòdul no trobat; cercat a "{path}"',
+      hintLibraryUnknown: "biblioteca desconeguda; disponibles: {list}",
+      hintIndexRange: "l'array té mida {size}; índexs vàlids: {range}",
+      hintIndexEmpty: "l'array és buit, per tant no té cap índex vàlid",
+      hintNotArray: "el valor no és un array",
+      hintNull: "no s'ha proporcionat cap valor (nul o indefinit)",
+      hintNaN: "el nombre no és vàlid (NaN)",
+      hintInfinite: "el nombre és infinit",
+      hintNoInput: "el programa esperava una entrada però l'entrada ha acabat",
+      hintInternal:
+        "això sembla un error intern d'Enide, no un error del teu programa; si us plau, informa'n",
+      hintDuplicateProperty:
+        'la propietat "{name}" està declarada més d\'una vegada',
+      hintMissingProperty: 'la propietat "{name}" no existeix',
+      hintArrayMixed: "un array no pot barrejar arrays i valors simples",
+      hintArrayEmpty: "un array necessita almenys un valor",
+      hintObjectArrayShape:
+        'l\'element {index} no coincideix amb el primer: revisa la propietat "{name}"',
+      hintLoopCounter: "el comptador del bucle ha de ser un nombre",
+      hintErrorsFound: "{count} errors trobats",
+    }),
     main: errorStr("ERROR", "error genèric del sistema"),
     __TypeError: errorStr("ERROR_TIPUS", "tipus invàlid en l'operació"),
     __InitError: errorStr(
